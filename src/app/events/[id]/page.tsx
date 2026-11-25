@@ -17,7 +17,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { safeBiletimgoUrl } from "@/lib/biletimgo/normalize";
 import { formatPrice, sourceLabel, venueLine } from "@/lib/event-display";
 import { rideBlockMessages, rideCreationBlockReason } from "@/lib/event-rules";
-import { getEventById } from "@/lib/events";
+import { getEventById, listOtherDates } from "@/lib/events";
 import { isFavorite } from "@/lib/favorites";
 import { formatEventDate, formatEventTime } from "@/lib/format";
 import { getRidesForEvent } from "@/lib/ride-queries";
@@ -120,6 +120,7 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
   const user = await getCurrentUser();
   const rides = await getRidesForEvent(event.id, user?.id);
   const favorite = user ? await isFavorite(user.id, event.id) : false;
+  const otherDates = await listOtherDates(event);
   const meta = categoryMeta[event.category];
 
   const isReal = event.source === "biletimgo";
@@ -312,6 +313,47 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
               </div>
             </div>
           </div>
+
+          {otherDates.length > 0 && (
+            <div className={card}>
+              <h2 className="text-2xl font-extrabold tracking-tight">Diğer tarihler</h2>
+              <p className="mt-2 text-muted">
+                Bu etkinlik başka günlerde de var. Hangi gün gideceksen o tarihi seç;
+                yolculuklar her tarih için ayrı listelenir.
+              </p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {otherDates.map((other) => {
+                  const otherParts = dateParts(other.startsAt);
+
+                  return (
+                    <li key={other.id}>
+                      <Link
+                        href={`/events/${other.id}`}
+                        className="flex items-center gap-4 rounded-2xl bg-surface p-3 transition-colors hover:bg-lilac"
+                      >
+                        <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-white text-violet ring-1 ring-line">
+                          <span className="text-xl font-extrabold leading-none">
+                            {otherParts.day}
+                          </span>
+                          <span className="text-[11px] font-bold">
+                            {otherParts.month.slice(0, 3)}
+                          </span>
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-bold capitalize text-ink">
+                            {otherParts.weekday} · {formatEventTime(other.startsAt)}
+                          </span>
+                          <span className="block truncate text-sm text-muted">
+                            {venueLine(other.venue, other.city)}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
 
           {isReal && (
             <div className={card}>

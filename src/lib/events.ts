@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { and, asc, eq, gte, ilike, lt, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, eq, gte, ilike, lt, ne, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { events } from "@/db/schema";
 import { getShowRealEvents } from "@/lib/app-settings";
@@ -15,8 +15,9 @@ export { parseWhen, type WhenFilter } from "@/lib/event-filter-rules";
 
 type EventRow = typeof events.$inferSelect;
 
-function toEventItem(row: EventRow): EventItem {
+function toEventItem(row: EventRow, otherDates = 0): EventItem {
   return {
+    otherDates,
     id: row.id,
     title: row.title,
     category: row.category,
@@ -58,6 +59,11 @@ export type EventPage = {
 };
 
 export type CityOption = { key: string; name: string; total: number };
+
+// Aynı gösterinin farklı tarihlerini tek kartta toplamak için grup anahtarı:
+// aynı kaynak + aynı başlık (büyük/küçük harf ve kenar boşlukları yok sayılır) + aynı şehir.
+const GROUP_KEY = sql`${events.source}, lower(btrim(${events.title})), lower(btrim(${events.city}))`;
+const GROUP_COUNT = sql<number>`count(distinct (${GROUP_KEY}))::int`;
 
 // Etkinlik, bitiş saatine (yoksa başlangıç + 6 saate) kadar "yaklaşan" sayılır.
 const UPCOMING = sql`coalesce(${events.endsAt}, ${events.startsAt} + interval '6 hours') >= now()`;
@@ -131,10 +137,22 @@ export async function listEvents(
 ): Promise<EventPage> {
   const where = conditions(filters, true, await getShowRealEvents());
 
+  // Filtreye uyan etkinlikleri gruplara ayırır: her grubun en yakın tarihli etkinliği listelenir,
+  // grubun toplam tarih sayısı kartta "+N tarih" olarak gösterilir.
+  const ranked = db
+    .select({
+      id: events.id,
+      rank: sql<number>`(row_number() over (partition by ${GROUP_KEY} order by ${events.startsAt}, ${events.id}))::int`.as("rank"),
+      dates: sql<number>`(count(*) over (partition by ${GROUP_KEY}))::int`.as("dates"),
+    })
+    .from(events)
+    .where(where)
+    .as("ranked");
+
   const [counted] = await db
     .select({ total: sql<number>`count(*)::int` })
-    .from(events)
-    .where(where);
+    .from(ranked)
+    .where(eq(ranked.rank, 1));
 
   const total = counted.total;
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -142,14 +160,44 @@ export async function listEvents(
   const page = Math.min(Math.max(1, wanted), pageCount);
 
   const rows = await db
-    .select()
+    .select({ event: events, dates: ranked.dates })
     .from(events)
-    .where(where)
+    .innerJoin(ranked, eq(events.id, ranked.id))
+    .where(eq(ranked.rank, 1))
     .orderBy(asc(events.startsAt), asc(events.id))
     .limit(PAGE_SIZE)
     .offset((page - 1) * PAGE_SIZE);
 
-  return { items: rows.map(toEventItem), total, page, pageCount };
+  return {
+    items: rows.map((row) => toEventItem(row.event, Math.max(0, row.dates - 1))),
+    total,
+    page,
+    pageCount,
+  };
+}
+
+// Etkinlik sayfası için: aynı gösterinin yaklaşan diğer tarihleri.
+export async function listOtherDates(
+  event: EventItem,
+  limit = 12,
+): Promise<EventItem[]> {
+  const rows = await db
+    .select()
+    .from(events)
+    .where(
+      and(
+        visibleSource("all", await getShowRealEvents()),
+        UPCOMING,
+        eq(events.source, event.source ?? "demo"),
+        sql`lower(btrim(${events.title})) = lower(btrim(${event.title}))`,
+        sql`lower(btrim(${events.city})) = lower(btrim(${event.city}))`,
+        ne(events.id, event.id),
+      ),
+    )
+    .orderBy(asc(events.startsAt))
+    .limit(limit);
+
+  return rows.map((row) => toEventItem(row));
 }
 
 // Kategori adetleri: kategori filtresi hariç diğer filtreleri uygular.
@@ -159,7 +207,7 @@ export async function countByCategory(
   const rows = await db
     .select({
       category: events.category,
-      total: sql<number>`count(*)::int`,
+      total: GROUP_COUNT,
     })
     .from(events)
     .where(conditions(filters, false, await getShowRealEvents()))
@@ -180,7 +228,7 @@ export async function listCities(filters: EventFilters): Promise<CityOption[]> {
     .select({
       key: events.cityKey,
       name: sql<string>`min(${events.city})`,
-      total: sql<number>`count(*)::int`,
+      total: GROUP_COUNT,
     })
     .from(events)
     .where(
@@ -237,7 +285,7 @@ export const getEvents = cache(async (): Promise<EventItem[]> => {
     .orderBy(asc(events.startsAt), asc(events.id))
     .limit(12);
 
-  return rows.map(toEventItem);
+  return rows.map((row) => toEventItem(row));
 });
 
 // Detay sayfası: pasif ve geçmiş etkinlikler de açılır (yolculuklar orada durur).

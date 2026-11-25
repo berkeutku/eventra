@@ -28,6 +28,8 @@ export type EventItem = {
   priceText?: string | null;
   sourceCategory?: string | null;
   isActive?: boolean;
+  // Aynı gösterinin listede gösterilmeyen diğer tarih sayısı (yalnızca etkinlik listesinde dolar).
+  otherDates?: number;
 };
 
 export const categoryMeta: Record<

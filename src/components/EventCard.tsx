@@ -110,6 +110,13 @@ export default function EventCard({
               <Icon name={range ? "calendar" : "clock"} className="h-4 w-4 shrink-0" />
               {range ?? formatEventTime(event.startsAt)}
             </p>
+            {event.otherDates ? (
+              <p className="mt-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-lilac px-2.5 py-1 text-xs font-bold text-violet">
+                  <Icon name="calendar" className="h-3.5 w-3.5" />+{event.otherDates} farklı tarih
+                </span>
+              </p>
+            ) : null}
           </div>
         </div>
 
