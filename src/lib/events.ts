@@ -72,19 +72,15 @@ function escapeLike(text: string): string {
   return text.replace(/[\\%_]/g, (char) => `\\${char}`);
 }
 
-function visibleSource(source: SourceFilter, showReal: boolean): SQL {
-  const demo = eq(events.source, "demo");
-
-  if (!showReal || source === "demo") {
-    return demo;
+// Gerçek etkinlikler açıkken listelerde yalnızca gerçek (biletimGO) etkinlikler görünür;
+// örnek (demo) etkinlikler gizlenir. Kapalıyken yalnızca örnek etkinlikler görünür.
+// Örnek etkinliklerin sayfaları doğrudan bağlantıyla açılmaya devam eder.
+function visibleSource(_source: SourceFilter, showReal: boolean): SQL {
+  if (!showReal) {
+    return eq(events.source, "demo");
   }
 
-  const real = and(
-    eq(events.source, "biletimgo"),
-    eq(events.isActive, true),
-  ) as SQL;
-
-  return source === "real" ? real : (or(demo, real) as SQL);
+  return and(eq(events.source, "biletimgo"), eq(events.isActive, true)) as SQL;
 }
 
 function conditions(

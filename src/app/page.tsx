@@ -151,7 +151,9 @@ function buildFaqs(showReal: boolean) {
   },
   {
     q: "Bilet ve kimlik doğrulaması var mı?",
-    a: "Gerçek bir doğrulama yok. Etkinlik sayfasındaki bilet doğrulaması simüle edilmiş bir demo: kod yalnızca biçim ve sağlama karakteri açısından kontrol edilir. Gerçek bir e-Devlet ya da bilet sağlayıcı entegrasyonu bulunmuyor.",
+    a: showReal
+      ? "Kimlik doğrulaması yok. Bilet için biletimGO ile PNR doğrulaması hazırlanıyor; o zamana kadar yolculuk oluşturan ve katılan kişiler etkinliğe biletleri olduğunu kendileri beyan eder ve adlarının yanında \"doğrulanmadı\" etiketi görünür."
+      : "Gerçek bir doğrulama yok. Etkinlik sayfasındaki bilet doğrulaması simüle edilmiş bir demo: kod yalnızca biçim ve sağlama karakteri açısından kontrol edilir. Gerçek bir e-Devlet ya da bilet sağlayıcı entegrasyonu bulunmuyor.",
   },
   {
     q: "Giriş bilgilerim nerede saklanıyor?",
@@ -160,7 +162,7 @@ function buildFaqs(showReal: boolean) {
   {
     q: "Hangi etkinlikler listeleniyor?",
     a: showReal
-      ? "Etkinlik bilgileri iş ortağımız biletimGO'dan alınır ve değişebilir; biletleri Eventra değil biletimGO satar. Demo etkinlik etiketli etkinlikler ise kurgusaldır ve yolculuk özelliklerini denemek için vardır."
+      ? "Etkinlik bilgileri iş ortağımız biletimGO'dan alınır ve değişebilir; biletleri Eventra değil biletimGO satar."
       : "Listelenen etkinlikler, mekanlar ve takımlar tamamen kurgusal demo verileridir.",
   },
   {

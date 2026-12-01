@@ -28,9 +28,5 @@ export async function checkTicketGate(
   userId: string,
   event: GateEvent & { id: string },
 ): Promise<TicketGate> {
-  if (event.source === "biletimgo") {
-    return "unavailable";
-  }
-
   return gateFor(event, await hasVerifiedTicket(userId, event.id));
 }

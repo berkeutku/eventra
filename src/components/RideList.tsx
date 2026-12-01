@@ -19,7 +19,7 @@ import {
   remainingSeats,
   type RideItem,
 } from "@/lib/ride-utils";
-import { gateMessages, type TicketGate } from "@/lib/ticket-gate-rules";
+import { gateLinkLabel, gateMessages, type TicketGate } from "@/lib/ticket-gate-rules";
 
 type SortKey = "match" | "time" | "cost";
 
@@ -176,12 +176,12 @@ function RideAction({ ride, gate }: { ride: RideItem; gate: TicketGate }) {
     return (
       <p className="text-sm text-muted">
         {gateMessages.join[gate]}{" "}
-        {gate === "verify_required" && (
+        {gateLinkLabel(gate) && (
           <Link
             href={`/events/${ride.eventId}#bilet`}
             className="font-bold text-violet hover:underline"
           >
-            Bileti doğrula &rarr;
+            {gateLinkLabel(gate)} &rarr;
           </Link>
         )}
       </p>
@@ -196,11 +196,13 @@ function RideCard({
   showScore,
   best,
   gate,
+  isReal,
 }: {
   item: ScoredRide;
   showScore: boolean;
   best: boolean;
   gate: TicketGate;
+  isReal: boolean;
 }) {
   const ride = item.ride;
   const share = calcSharePerPerson(ride.totalCost, ride.seats);
@@ -256,7 +258,7 @@ function RideCard({
               <span>{ride.driverName}</span>
             )}
             <GenderChip gender={ride.driverGender} />
-            {ride.driverVerified && <VerifiedBadge />}
+            {ride.driverVerified && <VerifiedBadge declared={isReal} />}
             <DriverRating
               rating={ride.driverRating}
               count={ride.driverRatingCount}
@@ -362,7 +364,7 @@ function EmptyRides({
       {!user && (
         <>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-            Hesap oluştur, biletini doğrula, Sürücü rolüne geçip ilk yolculuğu
+            Hesap oluştur, bilet adımını tamamla, Sürücü rolüne geçip ilk yolculuğu
             sen aç ya da başkası bir yolculuk açtığında katıl.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -397,10 +399,10 @@ function EmptyRides({
             <p className="mx-auto mt-2 max-w-md text-sm text-muted">
               {gateMessages.create[gate]}
             </p>
-            {gate === "verify_required" && (
+            {gateLinkLabel(gate) && (
               <div className="mt-5 flex justify-center">
                 <Link href={`/events/${eventId}#bilet`} className={primaryLink}>
-                  Bileti doğrula
+                  {gateLinkLabel(gate)}
                 </Link>
               </div>
             )}
@@ -428,10 +430,12 @@ export default function RideList({
   rides,
   eventId,
   gate,
+  isReal = false,
 }: {
   rides: RideItem[];
   eventId: string;
   gate: TicketGate;
+  isReal?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [minSeats, setMinSeats] = useState("0");
@@ -615,6 +619,7 @@ export default function RideList({
               showScore={showScore}
               best={item.ride.id === bestId}
               gate={gate}
+              isReal={isReal}
             />
           ))}
         </ul>

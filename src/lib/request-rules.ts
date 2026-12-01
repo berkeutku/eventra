@@ -86,11 +86,12 @@ export function firstName(name: string): string {
 }
 
 export const requestGateMessages: Record<
-  "verify_required" | "unavailable",
+  "verify_required" | "declare_required" | "unavailable",
   string
 > = {
   verify_required:
-    "Yolcu talebi oluşturmak için önce bu etkinliğin biletini doğrulamalısın. Etkinlik sayfasındaki bilet doğrulama bölümüne bilet kodunu (PNR) gir.",
-  unavailable:
-    "Gerçek etkinliklerde yolcu talebi, gerçek bilet (PNR) doğrulaması hazır olduğunda açılacak.",
+    "Yolcu talebi oluşturmak için önce bu etkinliğin biletini doğrulamalısın. Etkinlik sayfasındaki bilet doğrulama bölümüne bilet kodunu gir.",
+  declare_required:
+    "Yolcu talebi oluşturmak için önce bu etkinliğe biletin olduğunu onaylamalısın.",
+  unavailable: "Bu etkinlikte yolcu talebi şu an kapalı.",
 };

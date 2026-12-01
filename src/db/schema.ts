@@ -199,6 +199,9 @@ export const ticketVerifications = pgTable(
       .notNull()
       .references(() => events.id, { onDelete: "restrict" }),
     codeHash: text("code_hash").notNull().unique(),
+    // code: demo bilet kodu, self_declared: kullanıcının "biletim var" beyanı (doğrulanmadı),
+    // provider: biletimGO PNR doğrulaması (ileride).
+    method: text("method").notNull().default("code"),
     verifiedAt: timestamp("verified_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

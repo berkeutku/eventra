@@ -111,7 +111,7 @@ export default async function EventsPage({ searchParams }: Props) {
           days={upcomingDays(new Date(), DAY_STRIP)}
           dayCounts={dayCounts}
           source={source}
-          showSource={realEnabled}
+          showSource={false}
         />
 
         <div className="mt-6">
@@ -132,7 +132,7 @@ export default async function EventsPage({ searchParams }: Props) {
         <p className="mt-4 text-sm text-muted">
           <strong className="text-ink">{result.total} etkinlik</strong> ·{" "}
           {realEnabled
-            ? "Gerçek etkinlik bilgileri biletimGO'dan alınır ve değişebilir. Demo etkinlik etiketli olanlar kurgusaldır."
+            ? "Etkinlik bilgileri iş ortağımız biletimGO'dan alınır ve değişebilir."
             : "Bu sayfadaki etkinlikler demo amaçlı kurgusal verilerdir."}
         </p>
 

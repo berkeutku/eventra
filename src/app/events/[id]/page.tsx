@@ -8,6 +8,7 @@ import Icon, { categoryIcon, type IconName } from "@/components/Icons";
 import RideList from "@/components/RideList";
 import RideRequestsSection from "@/components/RideRequestsSection";
 import ShareButton from "@/components/ShareButton";
+import TicketDeclarationCard from "@/components/TicketDeclarationCard";
 import TicketVerificationCard from "@/components/TicketVerificationCard";
 import { LinkButton } from "@/components/ui/Button";
 import { cardClass } from "@/components/ui/Card";
@@ -22,7 +23,7 @@ import { isFavorite } from "@/lib/favorites";
 import { formatEventDate, formatEventTime } from "@/lib/format";
 import { getRidesForEvent } from "@/lib/ride-queries";
 import { calcSharePerPerson, remainingSeats } from "@/lib/ride-utils";
-import { gateFor, gateMessages } from "@/lib/ticket-gate-rules";
+import { gateFor, gateLinkLabel, gateMessages } from "@/lib/ticket-gate-rules";
 import { countTicketVerifications, isTicketVerified } from "@/lib/ticket-queries";
 
 export const dynamic = "force-dynamic";
@@ -134,10 +135,10 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
   const price = formatPrice(event.priceText);
   const noTickets = price.soldOut;
   const provider = sourceLabel(event.source);
-  const verified =
-    !isReal && user ? await isTicketVerified(user.id, event.id) : false;
-  const verifiedTotal = isReal ? 0 : await countTicketVerifications(event.id);
+  const verified = user ? await isTicketVerified(user.id, event.id) : false;
+  const verifiedTotal = await countTicketVerifications(event.id);
   const gate = gateFor(event, verified);
+  const gateLink = gateLinkLabel(gate);
   const showCreate = !blocked && (!user || gate === "ok");
   const imageSrc =
     event.imageUrl ?? pickEventImage(event.category, event.id, event.title)?.src;
@@ -405,9 +406,9 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
               ) : null}
             </div>
             <p className="mt-2 text-muted">
-              Bu etkinliğe giden sürücülerin paylaştığı yolculuklar. Yolculuk
-              oluşturmak ve katılmak için etkinliğin biletini doğrulamış
-              olmalısın.
+              {isReal
+                ? "Bu etkinliğe giden sürücülerin paylaştığı yolculuklar. Yolculuk oluşturmak ve katılmak için bu etkinliğe biletin olduğunu onaylaman gerekir."
+                : "Bu etkinliğe giden sürücülerin paylaştığı yolculuklar. Yolculuk oluşturmak ve katılmak için etkinliğin biletini doğrulamış olmalısın."}
             </p>
             {blocked ? (
               <p className="mt-4 rounded-2xl bg-surface p-4 text-sm text-muted">
@@ -416,9 +417,9 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
             ) : user && gate !== "ok" ? (
               <p className="mt-4 rounded-2xl bg-lilac p-4 text-sm text-ink">
                 {gateMessages.create[gate]}{" "}
-                {gate === "verify_required" && (
+                {gateLink && (
                   <a href="#bilet" className="font-bold text-violet hover:underline">
-                    Bileti doğrula &darr;
+                    {gateLink} &darr;
                   </a>
                 )}
               </p>
@@ -437,6 +438,19 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
               ))}
             </dl>
 
+            {isReal && !blocked && (
+              <div id="bilet">
+                <TicketDeclarationCard
+                  eventId={event.id}
+                  declared={verified}
+                  declaredTotal={verifiedTotal}
+                  createHref={
+                    showCreate ? `/events/${event.id}/yolculuk-olustur` : null
+                  }
+                  ticketHref={ticketHref && !noTickets ? ticketHref : null}
+                />
+              </div>
+            )}
             {!isReal && (
               <div id="bilet">
                 <TicketVerificationCard
@@ -449,7 +463,7 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
                 />
               </div>
             )}
-            <RideList rides={rides} eventId={event.id} gate={gate} />
+            <RideList rides={rides} eventId={event.id} gate={gate} isReal={isReal} />
             <RideRequestsSection eventId={event.id} user={user} gate={gate} blocked={Boolean(blocked)} />
           </div>
         </div>

@@ -6,7 +6,7 @@ import {
   getMyRequest,
   listRequests,
 } from "@/lib/ride-requests";
-import type { TicketGate } from "@/lib/ticket-gate-rules";
+import { gateLinkLabel, type TicketGate } from "@/lib/ticket-gate-rules";
 
 type Props = {
   eventId: string;
@@ -38,7 +38,7 @@ export default async function RideRequestsSection({
           {total > 0
             ? `Bu etkinlik için ${total} yolcu talebi var. `
             : "Henüz talep yok. "}
-          Talepleri görmek ve talep vermek için giriş yap ve biletini doğrula.
+          Talepleri görmek ve talep vermek için giriş yap.
         </p>
         <Link
           href={`/giris?next=/events/${eventId}`}
@@ -58,11 +58,14 @@ export default async function RideRequestsSection({
           {total > 0
             ? `Bu etkinlik için ${total} yolcu talebi var. `
             : "Henüz talep yok. "}
-          Talepleri görmek ve talep vermek için önce bu etkinliğin biletini
-          doğrulamalısın.{" "}
-          <a href="#bilet" className="font-bold text-violet hover:underline">
-            Bileti doğrula &darr;
-          </a>
+          {gate === "declare_required"
+            ? "Talepleri görmek ve talep vermek için önce bu etkinliğe biletin olduğunu onaylamalısın."
+            : "Talepleri görmek ve talep vermek için önce bu etkinliğin biletini doğrulamalısın."}{" "}
+          {gateLinkLabel(gate) && (
+            <a href="#bilet" className="font-bold text-violet hover:underline">
+              {gateLinkLabel(gate)} &darr;
+            </a>
+          )}
         </p>
       </section>
     );

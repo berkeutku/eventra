@@ -1,0 +1,1 @@
+ALTER TABLE "ticket_verifications" ADD COLUMN "method" text DEFAULT 'code' NOT NULL;

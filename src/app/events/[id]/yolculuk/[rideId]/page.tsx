@@ -35,6 +35,7 @@ import {
 import { hasVerifiedTicket } from "@/lib/ticket-gate";
 import {
   gateFor,
+  gateLinkLabel,
   gateMessages,
   type TicketGate,
 } from "@/lib/ticket-gate-rules";
@@ -184,12 +185,12 @@ function ActionArea({
     return (
       <p className="text-sm text-muted">
         {gateMessages.join[gate]}{" "}
-        {gate === "verify_required" && (
+        {gateLinkLabel(gate) && (
           <Link
             href={`/events/${ride.eventId}#bilet`}
             className="font-bold text-violet hover:underline"
           >
-            Bileti doğrula &rarr;
+            {gateLinkLabel(gate)} &rarr;
           </Link>
         )}
       </p>
@@ -260,14 +261,16 @@ function StickyJoinBar({
     return null;
   }
 
-  if (gate === "verify_required") {
+  if (gate === "verify_required" || gate === "declare_required") {
     return (
       <div className={shell}>
         <LinkButton
           href={"/events/" + ride.eventId + "#bilet"}
           className="w-full"
         >
-          Katılmak için bileti doğrula
+          {gate === "declare_required"
+            ? "Katılmak için biletin olduğunu onayla"
+            : "Katılmak için bileti doğrula"}
         </LinkButton>
       </div>
     );
@@ -311,10 +314,8 @@ export default async function RideDetailPage({ params }: Props) {
   const imageSrc =
     event.imageUrl ?? pickEventImage(event.category, event.id, event.title)?.src;
 
-  const verified =
-    user && event.source !== "biletimgo"
-      ? await hasVerifiedTicket(user.id, event.id)
-      : false;
+  const verified = user ? await hasVerifiedTicket(user.id, event.id) : false;
+  const isReal = event.source === "biletimgo";
   const gate = gateFor(event, verified);
 
   const dayState =
@@ -401,7 +402,7 @@ export default async function RideDetailPage({ params }: Props) {
                 ride.driverName
               )}
               <GenderChip gender={ride.driverGender} />
-              {ride.driverVerified && <VerifiedBadge />}
+              {ride.driverVerified && <VerifiedBadge declared={isReal} />}
               <DriverRating
                 rating={ride.driverRating}
                 count={ride.driverRatingCount}
@@ -543,7 +544,7 @@ export default async function RideDetailPage({ params }: Props) {
                       </span>
                       <span className="flex flex-wrap items-center gap-2 font-bold">
                         {passenger.name}
-                        {passenger.verified && <VerifiedBadge />}
+                        {passenger.verified && <VerifiedBadge declared={isReal} />}
                         <GenderChip gender={passenger.gender} />
                       </span>
                     </li>
