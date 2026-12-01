@@ -3,8 +3,13 @@ import Link from "next/link";
 import CategoryChips from "@/components/CategoryChips";
 import EventCard from "@/components/EventCard";
 import EventFilters from "@/components/EventFilters";
+import Icon from "@/components/Icons";
+import RememberCity from "@/components/RememberCity";
 import { categoryMeta, type EventCategory } from "@/data/events";
 import { getShowRealEvents } from "@/lib/app-settings";
+import { getCurrentUser } from "@/lib/auth";
+import { getCityPreference } from "@/lib/city-preference";
+import { ALL_CITIES } from "@/lib/city-preference-rules";
 import {
   eventsHref,
   parseDay,
@@ -47,7 +52,13 @@ export default async function EventsPage({ searchParams }: Props) {
     (item) => item === first(params.kategori),
   );
   const cityRaw = first(params.sehir);
-  const cityKey = /^[a-z0-9-]{1,40}$/.test(cityRaw) ? cityRaw : "";
+  // Adreste şehir yoksa son seçim ya da profildeki şehir kullanılır; "tum" açıkça tüm şehirler demektir.
+  const explicitCity = /^[a-z0-9-]{1,40}$/.test(cityRaw) ? cityRaw : "";
+  const preference = explicitCity
+    ? null
+    : await getCityPreference((await getCurrentUser())?.id);
+  const preferredKey =
+    preference?.key && preference.key !== ALL_CITIES ? preference.key : "";
   const query = first(params.q).trim().slice(0, 80);
   const sourceRaw = first(params.kaynak);
   const source: SourceFilter =
@@ -64,9 +75,8 @@ export default async function EventsPage({ searchParams }: Props) {
   const pageRaw = Number.parseInt(first(params.sayfa), 10);
   const page = Number.isFinite(pageRaw) && pageRaw > 0 ? pageRaw : 1;
 
-  const filters = {
+  const baseFilters = {
     category,
-    cityKey: cityKey || undefined,
     query: query || undefined,
     source,
     when,
@@ -74,19 +84,31 @@ export default async function EventsPage({ searchParams }: Props) {
     to: when === "custom" ? (bit ?? undefined) : undefined,
   };
 
+  // Şehir seçenekleri şehir filtresinden bağımsızdır; tercih edilen şehirde etkinlik varsa uygulanır.
+  const cities = await listCities(baseFilters);
+  const autoCity =
+    preferredKey && cities.some((city) => city.key === preferredKey && city.total > 0)
+      ? preferredKey
+      : "";
+  const cityKey =
+    explicitCity && explicitCity !== ALL_CITIES ? explicitCity : autoCity;
+  const filters = { ...baseFilters, cityKey: cityKey || undefined };
+  const autoCityName = autoCity
+    ? cities.find((city) => city.key === autoCity)?.name ?? null
+    : null;
+
   const state: FilterState = {
     q: query || undefined,
     kategori: category,
-    sehir: cityKey || undefined,
+    sehir: explicitCity === ALL_CITIES ? ALL_CITIES : cityKey || undefined,
     kaynak: source !== "all" ? source : undefined,
     tarih: when !== "all" ? when : undefined,
     bas: when === "custom" ? (bas ?? undefined) : undefined,
     bit: when === "custom" ? (bit ?? undefined) : undefined,
   };
 
-  const [result, cities, counts, dayCounts] = await Promise.all([
+  const [result, counts, dayCounts] = await Promise.all([
     listEvents({ ...filters, page }),
-    listCities(filters),
     countByCategory(filters),
     countByDay(filters, DAY_STRIP),
   ]);
@@ -103,6 +125,24 @@ export default async function EventsPage({ searchParams }: Props) {
         <p className="mt-4 max-w-xl text-lg text-muted">
           Katılacağın etkinliği seç, aynı yöne gidenlerle yolculuk planla.
         </p>
+
+        {explicitCity && <RememberCity value={explicitCity} />}
+
+        {autoCityName && (
+          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-lilac px-4 py-3 text-sm text-ink">
+            <Icon name="pin" className="h-4 w-4 text-violet" />
+            <span>
+              <strong>{autoCityName}</strong> etkinliklerini gösteriyoruz
+              {preference?.source === "profile" ? " (profilindeki şehir)" : " (son seçimin)"}.
+            </span>
+            <Link
+              href={eventsHref(state, { sehir: ALL_CITIES })}
+              className="font-bold text-violet hover:underline"
+            >
+              Tüm şehirleri göster
+            </Link>
+          </p>
+        )}
 
         <EventFilters
           state={state}
@@ -143,7 +183,7 @@ export default async function EventsPage({ searchParams }: Props) {
               Başka bir gün ya da şehir seçebilir veya tüm etkinlikleri görebilirsin.
             </p>
             <Link
-              href="/events"
+              href={`/events?sehir=${ALL_CITIES}`}
               className="mt-4 inline-block text-sm font-bold text-violet hover:underline"
             >
               Tümünü gör

@@ -11,6 +11,7 @@ import {
   type FilterState,
   type WhenFilter,
 } from "@/lib/event-filter-rules";
+import { ALL_CITIES } from "@/lib/city-preference-rules";
 import type { CityOption, SourceFilter } from "@/lib/events";
 
 // Hazır tarih seçenekleri ("Tümü" ayrıca gösterilir).
@@ -85,7 +86,9 @@ export default function EventFilters({
   );
   const selectedCity = cities.find((city) => city.key === state.sehir);
   const selectedInRest = Boolean(
-    state.sehir && !popular.some((city) => city.key === state.sehir),
+    state.sehir &&
+      state.sehir !== ALL_CITIES &&
+      !popular.some((city) => city.key === state.sehir),
   );
 
   const singleDay =
@@ -124,11 +127,11 @@ export default function EventFilters({
       remove: { tarih: undefined },
     });
   }
-  if (state.sehir) {
+  if (state.sehir && state.sehir !== ALL_CITIES) {
     active.push({
       key: "sehir",
       text: selectedCity?.name ?? state.sehir,
-      remove: { sehir: undefined },
+      remove: { sehir: ALL_CITIES },
     });
   }
   if (showSource && source !== "all") {
@@ -312,11 +315,11 @@ export default function EventFilters({
           <p className={label}>Nerede?</p>
           <div className={`${wrapRow} mt-3`}>
             <Link
-              href={href({ sehir: undefined })}
+              href={href({ sehir: ALL_CITIES })}
               prefetch={false}
               scroll={false}
-              aria-current={!state.sehir ? "page" : undefined}
-              className={`${chip} ${!state.sehir ? chipOn : chipOff}`}
+              aria-current={!state.sehir || state.sehir === ALL_CITIES ? "page" : undefined}
+              className={`${chip} ${!state.sehir || state.sehir === ALL_CITIES ? chipOn : chipOff}`}
             >
               Tüm şehirler
             </Link>
@@ -346,7 +349,7 @@ export default function EventFilters({
                 <select
                   id="event-city-more"
                   value={selectedInRest ? state.sehir : ""}
-                  onChange={(event) => go({ sehir: event.target.value || undefined })}
+                  onChange={(event) => go({ sehir: event.target.value || ALL_CITIES })}
                   className={`${chip} ${selectedInRest ? chipOn : chipOff} cursor-pointer appearance-none pr-4`}
                 >
                   <option value="">Diğer şehirler ({rest.length}) ▾</option>

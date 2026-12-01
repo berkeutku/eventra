@@ -8,7 +8,9 @@ import PartnerBanner from "@/components/PartnerBanner";
 import Icon, { type IconName } from "@/components/Icons";
 import type { EventItem } from "@/data/events";
 import { getCurrentUser } from "@/lib/auth";
-import { countByCategory, getEvents } from "@/lib/events";
+import { getCityPreference } from "@/lib/city-preference";
+import { ALL_CITIES, withLocative } from "@/lib/city-preference-rules";
+import { countByCategory, getEvents, listEvents } from "@/lib/events";
 import { getShowRealEvents } from "@/lib/app-settings";
 
 export const dynamic = "force-dynamic";
@@ -188,11 +190,29 @@ function buildFaqs(showReal: boolean) {
   ];
 }
 
-async function loadUpcomingEvents(): Promise<EventItem[]> {
+// Tercih edilen şehir varsa önce o şehrin etkinlikleri gösterilir; üçten azsa genel listeyle tamamlanır.
+async function loadUpcomingEvents(
+  cityKey: string | null,
+): Promise<{ items: EventItem[]; cityName: string | null }> {
   try {
-    return (await getEvents()).slice(0, 3);
+    const local =
+      cityKey && cityKey !== ALL_CITIES
+        ? (await listEvents({ cityKey, page: 1 })).items.slice(0, 3)
+        : [];
+
+    if (local.length >= 3) {
+      return { items: local, cityName: local[0].city };
+    }
+
+    const seen = new Set(local.map((event) => event.id));
+    const rest = (await getEvents()).filter((event) => !seen.has(event.id));
+
+    return {
+      items: [...local, ...rest].slice(0, 3),
+      cityName: local.length > 0 ? local[0].city : null,
+    };
   } catch {
-    return [];
+    return { items: [], cityName: null };
   }
 }
 
@@ -248,8 +268,11 @@ export default async function HomePage() {
   const faqs = buildFaqs(showReal);
   const realCounts = showReal ? await countByCategory({ source: "real" }) : {};
   const realEventCount = Object.values(realCounts).reduce((sum, n) => sum + (n ?? 0), 0);
-  const upcoming = await loadUpcomingEvents();
   const user = await getCurrentUser().catch(() => null);
+  const preference = await getCityPreference(user?.id).catch(() => null);
+  const { items: upcoming, cityName } = await loadUpcomingEvents(
+    preference?.key ?? null,
+  );
 
   return (
     <main>
@@ -308,7 +331,7 @@ export default async function HomePage() {
         <div className="reveal mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
-              Yaklaşan etkinlikler
+              {cityName ? `${withLocative(cityName)} yaklaşan etkinlikler` : "Yaklaşan etkinlikler"}
             </h2>
             <Link
               href="/events"
