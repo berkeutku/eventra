@@ -11,14 +11,14 @@ import SplashScreen from "@/components/SplashScreen";
 import ToastProvider from "@/components/Toast";
 import UnreadProvider from "@/components/UnreadProvider";
 import { getCurrentUser, type AuthUser } from "@/lib/auth";
+import { SITE_URL } from "@/lib/site";
 import { countUnread } from "@/lib/notifications";
 import { SPLASH_INLINE_SCRIPT } from "@/lib/splash-rules";
 import "./globals.css";
 
-const SITE_URL = "https://eventra-one-azure.vercel.app";
 const SITE_TITLE = "Eventra | Your Event. Your Route.";
 const SITE_DESCRIPTION =
-  "Aynı etkinliğe giden insanları etkinlik sonrası ortak yolculukta buluşturan platform. Yol masrafını paylaş, eve birlikte dön. Şu an demo sürümü.";
+  "Konser, tiyatro, stand-up ve festivale giden insanları ortak yolculukta buluşturan platform. Biletin biletimGO'dan, dönüşün Eventra'dan: yol masrafını paylaş, eve birlikte dön.";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],

@@ -20,6 +20,7 @@ import { formatPrice, sourceLabel, venueLine } from "@/lib/event-display";
 import { rideBlockMessages, rideCreationBlockReason } from "@/lib/event-rules";
 import { getEventById, listOtherDates } from "@/lib/events";
 import { isFavorite } from "@/lib/favorites";
+import { absoluteUrl } from "@/lib/site";
 import { formatEventDate, formatEventTime } from "@/lib/format";
 import { getRidesForEvent } from "@/lib/ride-queries";
 import { calcSharePerPerson, remainingSeats } from "@/lib/ride-utils";
@@ -44,23 +45,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${event.title} | Eventra`;
-  const description = `${event.title} etkinliğine giden insanlarla ortak yolculuk planla, yol masrafını paylaş. ${event.description}`.slice(
+  const when = `${formatEventDate(event.startsAt)}, ${venueLine(event.venue, event.city)}`;
+  const description = `${event.title} (${when}). Etkinliğe giden insanlarla ortak yolculuk planla, yol masrafını paylaş, eve birlikte dön.`.slice(
     0,
     200,
   );
+  const path = `/events/${encodeURIComponent(event.id)}`;
+  const images = event.imageUrl ? [event.imageUrl] : ["/opengraph-image"];
 
   return {
     title,
     description,
+    alternates: { canonical: path },
     openGraph: {
       type: "website",
       siteName: "Eventra",
       locale: "tr_TR",
+      url: path,
       title,
       description,
-      images: ["/opengraph-image"],
+      images,
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
@@ -143,6 +149,46 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
   const imageSrc =
     event.imageUrl ?? pickEventImage(event.category, event.id, event.title)?.src;
 
+  // Arama motorları için etkinlik bilgisi (yalnızca gerçek etkinliklerde; örnek etkinlikler kurgusal).
+  const jsonLd = isReal
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: event.title,
+        startDate: event.startsAt,
+        ...(event.endsAt ? { endDate: event.endsAt } : {}),
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        url: absoluteUrl(`/events/${encodeURIComponent(event.id)}`),
+        ...(event.imageUrl ? { image: [event.imageUrl] } : {}),
+        description: event.description.slice(0, 500),
+        location: {
+          "@type": "Place",
+          name: event.venue,
+          address: {
+            "@type": "PostalAddress",
+            ...(event.address ? { streetAddress: event.address } : {}),
+            addressLocality: event.city,
+            addressCountry: "TR",
+          },
+        },
+        ...(event.organizer
+          ? { organizer: { "@type": "Organization", name: event.organizer } }
+          : {}),
+        ...(ticketHref
+          ? {
+              offers: {
+                "@type": "Offer",
+                url: ticketHref,
+                availability: noTickets
+                  ? "https://schema.org/SoldOut"
+                  : "https://schema.org/InStock",
+              },
+            }
+          : {}),
+      }
+    : null;
+
   const openSeats = rides.reduce((sum, ride) => sum + remainingSeats(ride), 0);
   const shares = rides.map((ride) =>
     calcSharePerPerson(ride.totalCost, ride.seats),
@@ -184,6 +230,14 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
 
   return (
     <main>
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <section className={`relative overflow-hidden text-white ${meta.gradient}`}>
         <EventCover
           category={event.category}

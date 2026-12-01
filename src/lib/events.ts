@@ -314,3 +314,15 @@ export const getDemoEventById = cache(
     return rows[0] ? toEventItem(rows[0]) : null;
   },
 );
+
+// Site haritası için: listelerde görünen yaklaşan etkinliklerin kimlikleri.
+export async function listSitemapEvents(
+  limit = 5000,
+): Promise<{ id: string; lastSeenAt: Date | null }[]> {
+  return db
+    .select({ id: events.id, lastSeenAt: events.lastSeenAt })
+    .from(events)
+    .where(and(visibleSource("all", await getShowRealEvents()), UPCOMING))
+    .orderBy(asc(events.startsAt))
+    .limit(limit);
+}
