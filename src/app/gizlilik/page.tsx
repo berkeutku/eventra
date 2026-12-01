@@ -42,7 +42,7 @@ const sections: { title: string; text: string }[] = [
   },
   {
     title: "Güvenlik için tuttuklarımız",
-    text: "Hatalı giriş denemeleri (e-posta adresi ve zaman) kısa süre tutulur ve temizlenir. Sahte kayıtları sınırlamak için kayıt sırasında ağ adresinin kendisi değil tek yönlü özeti kısa süre saklanır. Yolculuğa katılma, talep verme, mesaj gönderme, adres arama ve rota hesabı gibi işlemlerde kötüye kullanımı sınırlamak için hangi kullanıcının hangi işlemi ne zaman yaptığı en fazla bir gün tutulur.",
+    text: "Hatalı giriş denemeleri (e-posta adresi ve zaman) kısa süre tutulur ve temizlenir. Kurtarma kodu oluşturursan kodun kendisi değil yalnızca şifrelenmiş özeti saklanır; kod kullanıldığında silinir. Sahte kayıtları sınırlamak için kayıt sırasında ağ adresinin kendisi değil tek yönlü özeti kısa süre saklanır. Yolculuğa katılma, talep verme, mesaj gönderme, adres arama ve rota hesabı gibi işlemlerde kötüye kullanımı sınırlamak için hangi kullanıcının hangi işlemi ne zaman yaptığı en fazla bir gün tutulur.",
   },
   {
     title: "Telefon bildirimi",
@@ -62,7 +62,7 @@ const sections: { title: string; text: string }[] = [
   },
   {
     title: "Beta sürümü",
-    text: "Eventra şu an beta (erken erişim) sürümündedir. E-posta doğrulama ve unutulan parolayı sıfırlama henüz yok; parolanı unutursan hesabına tekrar giremeyebilirsin. Başka sitelerde kullandığın bir parolayı kullanma. Bu sayfa kısa bir bilgilendirmedir, resmi bir gizlilik politikası ya da KVKK aydınlatma metni yerine geçmez.",
+    text: "Eventra şu an beta (erken erişim) sürümündedir. E-posta doğrulama yok. Parolanı unutursan, Ayarlar sayfasından önceden oluşturduğun kurtarma koduyla yeni parola belirleyebilirsin; kodu güvenli bir yerde sakla. Bu sayfa kısa bir bilgilendirmedir, resmi bir gizlilik politikası ya da KVKK aydınlatma metni yerine geçmez.",
   },
 ];
 

@@ -6,26 +6,34 @@ import NotificationPrefs from "@/components/NotificationPrefs";
 import PanelGate from "@/components/PanelGate";
 import PanelShell from "@/components/PanelShell";
 import PushToggle from "@/components/PushToggle";
+import RecoveryCodeCard from "@/components/RecoveryCodeCard";
 import SecurityCard from "@/components/SecurityCard";
 import { countActiveSessions, getCurrentUser } from "@/lib/auth";
 import { genderLabels } from "@/lib/gender-rules";
 import { getMutedTypes } from "@/lib/notification-prefs";
+import { getRecoveryCodeDate } from "@/lib/recovery-code";
 import { roleLabels } from "@/lib/roles";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "Ayarlar | Eventra" };
 
-export default async function SettingsPage() {
+type Props = {
+  searchParams: Promise<{ kurtarma?: string | string[] }>;
+};
+
+export default async function SettingsPage({ searchParams }: Props) {
+  const { kurtarma } = await searchParams;
   const user = await getCurrentUser();
 
   if (!user) {
     return <PanelGate next="/panel/ayarlar" />;
   }
 
-  const [muted, sessionCount] = await Promise.all([
+  const [muted, sessionCount, recoveryDate] = await Promise.all([
     getMutedTypes(user.id),
     countActiveSessions(user.id),
+    getRecoveryCodeDate(user.id),
   ]);
 
   return (
@@ -75,6 +83,11 @@ export default async function SettingsPage() {
         </section>
 
         <ChangePasswordCard />
+
+        <RecoveryCodeCard
+          createdAt={recoveryDate ? recoveryDate.toISOString() : null}
+          justUsed={kurtarma === "kullanildi"}
+        />
 
         <SecurityCard sessionCount={sessionCount} />
 

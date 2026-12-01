@@ -169,6 +169,13 @@
       "when": 1796122120592,
       "tag": "0023_ticket_method",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796123310832,
+      "tag": "0024_recovery_code",
+      "breakpoints": true
     }
   ]
 }

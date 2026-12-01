@@ -19,7 +19,7 @@ const sections: { title: string; paragraphs: string[] }[] = [
     title: "2. Hesap ve kullanım",
     paragraphs: [
       "Hesap oluşturarak bu koşulları kabul etmiş olursun. Hesabındaki bilgilerin doğru olmasından ve parolanı güvende tutmaktan sen sorumlusun.",
-      "E-posta doğrulama ve unutulan parolayı sıfırlama henüz yok; parolanı unutursan hesabına tekrar giremeyebilirsin. Başka sitelerde kullandığın bir parolayı kullanma. Hesabını istediğin zaman profilinden silebilirsin.",
+      "E-posta doğrulama yok. Parolanı unutursan, Ayarlar sayfasından önceden oluşturduğun kurtarma koduyla yeni parola belirleyebilirsin; kodu güvenli bir yerde sakla. Hesabını istediğin zaman profilinden silebilirsin.",
       "Eventra'yı kullanmak için 18 yaşını doldurmuş olmalısın.",
       "Kayıtta belirttiğin cinsiyet bilgisinin doğru olmasından sen sorumlusun. Cinsiyetini yanlış beyan etmek yasaktır ve hesabının kısıtlanmasına ya da kapatılmasına yol açabilir. Bu bilgi bir kez belirlenir, sonradan kendin değiştiremezsin.",
     ],

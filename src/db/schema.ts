@@ -78,6 +78,9 @@ export const users = pgTable("users", {
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
+  // Parola kurtarma kodu: kodun kendisi değil, parola gibi tuzlanmış özeti tutulur. Tek kullanımlıktır.
+  recoveryCodeHash: text("recovery_code_hash"),
+  recoveryCodeCreatedAt: timestamp("recovery_code_created_at", { withTimezone: true }),
 }, (table) => [
   check(
     "users_gender_check",

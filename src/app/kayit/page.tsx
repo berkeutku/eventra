@@ -50,9 +50,9 @@ export default async function RegisterPage() {
             Eventra erken erişim sürümünde.
           </p>
           <p className="mt-1">
-            Parolan şifrelenerek saklanır. E-posta doğrulama ve parola
-            sıfırlama henüz yok: parolanı unutma ve başka sitelerde
-            kullandığın bir parolayı kullanma.
+            Parolan şifrelenerek saklanır. E-posta doğrulama yok; kayıttan
+            sonra Ayarlar&apos;dan bir kurtarma kodu oluştur, parolanı
+            unutursan bu kodla yeni parola belirlersin.
           </p>
         </div>
 

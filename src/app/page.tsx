@@ -157,7 +157,7 @@ function buildFaqs(showReal: boolean) {
   },
   {
     q: "Giriş bilgilerim nerede saklanıyor?",
-    a: "E-posta ve parolayla hesap oluşturabilirsin. Parolan şifrelenerek saklanır ve oturumun sunucuda tutulur. E-posta doğrulama ve parola sıfırlama henüz yok; parolanı unutma ve başka sitelerde kullandığın bir parolayı kullanma.",
+    a: "E-posta ve parolayla hesap oluşturabilirsin. Parolan şifrelenerek saklanır ve oturumun sunucuda tutulur. E-posta doğrulama yok; parolanı unutursan Ayarlar'dan önceden oluşturduğun kurtarma koduyla yeni parola belirleyebilirsin.",
   },
   {
     q: "Hangi etkinlikler listeleniyor?",

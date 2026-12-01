@@ -41,16 +41,24 @@ export default function LoginForm({ next }: { next: string }) {
           type="email"
           autoComplete="email"
           defaultValue={state.values?.email}
-          placeholder="demo1@example.com"
+          placeholder="ornek@eposta.com"
           required
           className={inputClass}
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-bold">
-          Parola
-        </label>
+        <div className="flex items-center justify-between gap-3">
+          <label htmlFor="password" className="block text-sm font-bold">
+            Parola
+          </label>
+          <Link
+            href="/parolami-unuttum"
+            className="text-sm font-bold text-violet hover:underline"
+          >
+            Parolamı unuttum
+          </Link>
+        </div>
         <input
           id="password"
           name="password"

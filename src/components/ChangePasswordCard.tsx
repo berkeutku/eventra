@@ -102,7 +102,6 @@ export default function ChangePasswordCard() {
       </h2>
       <p className="mt-2 text-sm text-muted">
         Parolanı değiştirdiğinde bu cihaz dışındaki tüm oturumların kapanır.
-        Demo projede gerçek parolanı kullanma.
       </p>
 
       <form

@@ -23,7 +23,7 @@ const passengerStory: Chapter[] = [
       "Elif cumartesi akşamı bir konsere gidecek ama dönüşte gece yarısı tek başına yol bulmayı düşünmek canını sıkıyor. Eventra'ya girip hesap açıyor.",
     details: [
       "Kayıtta ilk soru cinsiyetin (kadın / erkek). Bu bilgi, “yalnızca kadınlarla” ya da “yalnızca erkeklerle” yolculuk seçeneğinin çalışması içindir; profilinde görünür ve kayıttan sonra değiştirilemez. Kendi beyanına dayanır, belgeyle doğrulanmaz.",
-      "Ad, e-posta ve parola yeterli. Parolan şifrelenerek saklanır. E-posta doğrulama ve parola sıfırlama henüz yok; başka sitelerde kullandığın bir parolayı kullanma ve parolanı unutma.",
+      "Ad, e-posta ve parola yeterli. Parolan şifrelenerek saklanır. Kayıttan sonra Ayarlar'dan bir kurtarma kodu oluştur: parolanı unutursan e-posta yerine bu kodla yeni parola belirlersin.",
       "İstersen Profilim sayfasında fotoğraf, kısa bir tanıtım yazısı, şehir ve ilgi alanları ekleyebilirsin. Zorunlu değil ama diğer yolcular seni tanıdıkça güven artar. Fotoğrafın ve profilin yalnızca giriş yapmış kullanıcılara görünür; arama motorlarında çıkmaz.",
     ],
     icon: "user",
