@@ -30,6 +30,7 @@ import {
   countRecentRides,
 } from "@/lib/ride-edit";
 import { saveRideGeo } from "@/lib/ride-geo";
+import { notifyEventFollowers } from "@/lib/event-ride-alerts";
 import { notifyMatchingRequests } from "@/lib/request-matching";
 import { joinRide, type JoinOutcome } from "@/lib/ride-join";
 import { deleteRide, leaveRide } from "@/lib/ride-manage";
@@ -248,6 +249,8 @@ export async function createRideAction(
   // Bu etkinlikte güzergâhına uyan bekleyen yolcu taleplerine bildirim gönder.
   try {
     await notifyMatchingRequests(rideId);
+    // Etkinliği favorileyen ya da bileti olduğunu onaylayan diğer kişilere de haber ver.
+    await notifyEventFollowers(rideId);
     schedulePush();
   } catch (error) {
     console.error(
@@ -256,7 +259,8 @@ export async function createRideAction(
     );
   }
 
-  redirect(`/events/${event.id}?yolculuk=olusturuldu`);
+  // Yeni yolculuk sayfası "paylaş" çağrısıyla açılır: koltuklar ilk paylaşımla dolar.
+  redirect(`/events/${event.id}/yolculuk/${rideId}?yeni=1`);
 }
 
 export async function deleteRideAction(formData: FormData): Promise<void> {

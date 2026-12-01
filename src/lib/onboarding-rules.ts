@@ -35,7 +35,7 @@ export function onboardingSteps(input: OnboardingInput): OnboardingStep[] {
     },
     {
       key: "verify",
-      text: "Etkinliğin biletini doğrula (PNR)",
+      text: "Etkinliğe biletin olduğunu onayla",
       done: verified,
     },
     {
@@ -54,7 +54,7 @@ export function onboardingSteps(input: OnboardingInput): OnboardingStep[] {
 // Kullanıcıyı bir sonraki mantıklı adıma götüren tek düğme.
 export function onboardingAction(input: OnboardingInput): OnboardingAction {
   if (input.verifiedCount === 0) {
-    return { href: "/events", label: "Bir etkinlik seç ve bileti doğrula" };
+    return { href: "/events", label: "Bir etkinlik seç ve biletini onayla" };
   }
 
   if (input.totalRides === 0 && input.latestVerified) {

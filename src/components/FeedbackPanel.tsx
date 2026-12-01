@@ -195,8 +195,8 @@ function TargetCard({
             {reportOpen && (
               <div className="mt-3">
                 <p className="rounded-xl bg-peach p-3 text-xs text-coral-ink">
-                  Acil bir tehlike varsa önce 112&apos;yi ara. Demo sürümde
-                  şikâyetler proje sahibi tarafından elle incelenir.
+                  Acil bir tehlike varsa önce 112&apos;yi ara. Şikâyetler şu an
+                  proje sahibi tarafından elle incelenir.
                 </p>
                 <label
                   htmlFor={`reason-${target.userId}`}

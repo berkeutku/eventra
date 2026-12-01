@@ -8,6 +8,7 @@ export const PREF_TYPES = [
   "ride_message",
   "ride_request_match",
   "ride_status",
+  "event_new_ride",
 ] as const;
 
 export type PrefType = (typeof PREF_TYPES)[number];
@@ -40,5 +41,9 @@ export const prefLabels: Record<PrefType, { title: string; text: string }> = {
   ride_status: {
     title: "Yolculuk yola çıktı / tamamlandı",
     text: "Katıldığın yolculukta sürücü yola çıktığını ya da vardığını işaretlediğinde.",
+  },
+  event_new_ride: {
+    title: "Gideceğin etkinliğe yolculuk açıldı",
+    text: "Favorilediğin ya da biletin olduğunu onayladığın bir etkinliğe yeni yolculuk açıldığında.",
   },
 };

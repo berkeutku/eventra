@@ -72,7 +72,6 @@ export default async function SharePage({ params }: Props) {
         <p className="mt-6 text-xs text-muted">
           Gizlilik için yolcu adları ve paylaşan kişinin kimliği gösterilmez.
           Bu bağlantı {formatDate(ride.expiresAt)} tarihine kadar geçerlidir.
-          Eventra bir demo projesidir.
         </p>
       </div>
     </main>

@@ -127,6 +127,12 @@ export default async function ReportsAdminPage({
         >
           Ayarlar &rarr;
         </Link>
+        <Link
+          href="/yonetim/beyanlar"
+          className="ml-4 mt-3 inline-flex min-h-11 items-center text-sm font-bold text-violet hover:underline"
+        >
+          Bilet beyanları &rarr;
+        </Link>
 
         <nav aria-label="Durum" className="mt-6 flex flex-wrap gap-2">
           {tabs.map((tab) => (
@@ -200,7 +206,13 @@ export default async function ReportsAdminPage({
                     >
                       {report.reportedName}
                     </Link>{" "}
-                    kişisini bildirdi.
+                    kişisini bildirdi.{" "}
+                    <Link
+                      href={"/yonetim/beyanlar?kullanici=" + report.reportedId}
+                      className="font-bold text-violet hover:underline"
+                    >
+                      Bilet beyanlarını gör
+                    </Link>
                   </p>
 
                   {report.details && (

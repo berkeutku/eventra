@@ -6,10 +6,12 @@ export default function ShareButton({
   title,
   text,
   label = "Etkinliği paylaş",
+  className = "inline-flex items-center justify-center rounded-full border border-line px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-lilac",
 }: {
   title: string;
   text?: string;
   label?: string;
+  className?: string;
 }) {
   const toast = useToast();
 
@@ -41,7 +43,7 @@ export default function ShareButton({
     <button
       type="button"
       onClick={handleShare}
-      className="inline-flex items-center justify-center rounded-full border border-line px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-lilac"
+      className={className}
     >
       {label}
     </button>

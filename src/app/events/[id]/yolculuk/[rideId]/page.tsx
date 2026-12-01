@@ -32,6 +32,7 @@ import {
   calcSharePerPerson,
   remainingSeats,
 } from "@/lib/ride-utils";
+import { absoluteUrl } from "@/lib/site";
 import { hasVerifiedTicket } from "@/lib/ticket-gate";
 import {
   gateFor,
@@ -44,6 +45,7 @@ export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ id: string; rideId: string }>;
+  searchParams: Promise<{ yeni?: string | string[] }>;
 };
 
 const UUID_PATTERN =
@@ -82,7 +84,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const perPerson = calcSharePerPerson(ride.totalCost, ride.seats);
   const title = `${ride.origin} → ${ride.destination} | Eventra`;
   // Sürücü adı gibi kişisel bilgiler önizlemeye yazılmaz.
-  const description = `${event.title} etkinliğine ortak yolculuk: ${ride.origin} → ${ride.destination}, kalkış ${ride.departureTime}. Yolculuk dolunca kişi başı yaklaşık ${perPerson} TL.`;
+  const description = `${event.title} etkinliğine ortak yolculuk: ${ride.origin} → ${ride.destination}, kalkış ${ride.departureTime.slice(0, 5)}. ${remainingSeats(ride)} boş koltuk, yolculuk dolunca kişi başı yaklaşık ${perPerson} TL.`;
+  const images = event.imageUrl ? [event.imageUrl] : ["/opengraph-image"];
 
   return {
     title,
@@ -93,9 +96,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "tr_TR",
       title,
       description,
-      images: ["/opengraph-image"],
+      images,
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
@@ -301,8 +304,9 @@ function StickyJoinBar({
 
 const card = cardClass;
 
-export default async function RideDetailPage({ params }: Props) {
+export default async function RideDetailPage({ params, searchParams }: Props) {
   const { id, rideId } = await params;
+  const { yeni } = await searchParams;
   const data = await loadPage(id, rideId);
 
   if (!data) {
@@ -328,6 +332,10 @@ export default async function RideDetailPage({ params }: Props) {
   const arrival = calcArrival(ride.departureTime, ride.durationMinutes);
 
   const participant = Boolean(user && (ride.isOwn || ride.joined));
+  const justCreated = yeni === "1" && ride.isOwn;
+  const shareText = `${event.title} için ${ride.origin} → ${ride.destination} yolculuğu açtım, kalkış ${ride.departureTime.slice(0, 5)}. ${left} boş koltuk var, yol masrafını paylaşalım:`;
+  const shareUrl = absoluteUrl(`/events/${encodeURIComponent(event.id)}/yolculuk/${ride.id}`);
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
   const extras = (
     <>
       <RideChatSection rideId={ride.id} />
@@ -416,6 +424,40 @@ export default async function RideDetailPage({ params }: Props) {
 
       <section className="px-6 pb-28 pt-10 sm:py-14">
         <div className="mx-auto max-w-4xl space-y-6">
+          {justCreated && (
+            <div
+              role="status"
+              className="rounded-3xl bg-night p-6 text-white shadow-lg sm:p-8"
+            >
+              <p className="flex items-center gap-3 text-lg font-extrabold">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint text-night">
+                  <Icon name="check" className="h-5 w-5" />
+                </span>
+                Yolculuğun yayında!
+              </p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">
+                Koltukların daha hızlı dolması için bağlantıyı arkadaşlarınla ve
+                etkinliğe gidecek WhatsApp gruplarıyla paylaş. Bu etkinliği
+                favorileyen ve bileti olan Eventra kullanıcılarına da haber verdik.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-night transition-transform hover:-translate-y-0.5"
+                >
+                  WhatsApp&apos;ta paylaş
+                </a>
+                <ShareButton
+                  title={`${ride.origin} → ${ride.destination} | Eventra`}
+                  text={shareText}
+                  label="Diğer uygulamalar / bağlantıyı kopyala"
+                  className="inline-flex items-center justify-center rounded-full bg-white/15 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/25"
+                />
+              </div>
+            </div>
+          )}
           {participant && extras}
 
           <div className={card}>
@@ -457,7 +499,7 @@ export default async function RideDetailPage({ params }: Props) {
             </div>
           </div>
 
-          <RideRouteCard rideId={ride.id} origin={ride.origin} meetingPoint={ride.meetingPoint} destination={ride.destination} durationMinutes={ride.durationMinutes} passengerCount={ride.passengerCount} />
+          <RideRouteCard rideId={ride.id} origin={ride.origin} meetingPoint={ride.meetingPoint} destination={ride.destination} durationMinutes={ride.durationMinutes} passengerCount={ride.passengerCount} isReal={isReal} />
 
           <div className={card}>
             <h2 className="text-2xl font-extrabold tracking-tight">

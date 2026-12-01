@@ -11,6 +11,8 @@ type Props = {
   destination: string;
   durationMinutes: number;
   passengerCount: number;
+  // Gerçek (biletimGO) etkinliklerde kurgusal mekan planı ve kalabalık tahmini gösterilmez.
+  isReal?: boolean;
 };
 
 // Koordinatlı yolculuklarda gerçek harita, diğerlerinde eski şematik gösterim.
@@ -23,6 +25,35 @@ export default async function RideRouteCard(props: Props) {
     console.error(
       "Harita bilgisi okunamadı:",
       error instanceof Error ? error.message : "bilinmeyen hata",
+    );
+  }
+
+  if (!geo && props.isReal) {
+    return (
+      <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-8">
+        <h2 className="text-2xl font-extrabold tracking-tight">Güzergâh</h2>
+        <ul className="mt-4 space-y-2 text-sm text-muted">
+          <li>
+            <span className="font-bold text-ink">Başlangıç:</span> {props.origin}
+          </li>
+          <li>
+            <span className="font-bold text-ink">Buluşma:</span>{" "}
+            {props.meetingPoint}
+          </li>
+          <li>
+            <span className="font-bold text-ink">Varış:</span>{" "}
+            {props.destination}
+          </li>
+          <li>
+            <span className="font-bold text-ink">Tahmini süre:</span>{" "}
+            {props.durationMinutes} dakika
+          </li>
+        </ul>
+        <p className="mt-3 text-xs text-muted">
+          Sürücü bu yolculuk için haritadan nokta seçmediği için harita
+          gösterilemiyor. Buluşma yerini sohbetten netleştirebilirsiniz.
+        </p>
+      </div>
     );
   }
 
