@@ -4,10 +4,11 @@ import CostCalculator from "@/components/CostCalculator";
 import EventCard from "@/components/EventCard";
 import HeroScroller from "@/components/HeroScroller";
 import HowItWorks from "@/components/HowItWorks";
+import PartnerBanner from "@/components/PartnerBanner";
 import Icon, { type IconName } from "@/components/Icons";
 import type { EventItem } from "@/data/events";
 import { getCurrentUser } from "@/lib/auth";
-import { getEvents } from "@/lib/events";
+import { countByCategory, getEvents } from "@/lib/events";
 import { getShowRealEvents } from "@/lib/app-settings";
 
 export const dynamic = "force-dynamic";
@@ -241,7 +242,10 @@ function FeatureCard({ feature }: { feature: Feature }) {
 }
 
 export default async function HomePage() {
-  const faqs = buildFaqs(await getShowRealEvents());
+  const showReal = await getShowRealEvents();
+  const faqs = buildFaqs(showReal);
+  const realCounts = showReal ? await countByCategory({ source: "real" }) : {};
+  const realEventCount = Object.values(realCounts).reduce((sum, n) => sum + (n ?? 0), 0);
   const upcoming = await loadUpcomingEvents();
   const user = await getCurrentUser().catch(() => null);
 
@@ -266,6 +270,10 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {showReal && realEventCount > 0 ? (
+        <PartnerBanner eventCount={realEventCount} />
+      ) : null}
 
       <section aria-label="Etkinlik ara" className="px-6 pt-10 sm:pt-14">
         <form
