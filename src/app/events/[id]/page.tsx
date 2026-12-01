@@ -18,6 +18,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { safeBiletimgoUrl } from "@/lib/biletimgo/normalize";
 import { formatPrice, sourceLabel, venueLine } from "@/lib/event-display";
 import { rideBlockMessages, rideCreationBlockReason } from "@/lib/event-rules";
+import { getEventInterest } from "@/lib/event-interest";
 import { getEventById, listOtherDates } from "@/lib/events";
 import { isFavorite } from "@/lib/favorites";
 import { absoluteUrl } from "@/lib/site";
@@ -128,6 +129,7 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
   const rides = await getRidesForEvent(event.id, user?.id);
   const favorite = user ? await isFavorite(user.id, event.id) : false;
   const otherDates = await listOtherDates(event);
+  const interest = await getEventInterest(event.id).catch(() => ({ going: 0, seeking: 0 }));
   const meta = categoryMeta[event.category];
 
   const isReal = event.source === "biletimgo";
@@ -464,6 +466,26 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
                 ? "Bu etkinliğe giden sürücülerin paylaştığı yolculuklar. Yolculuk oluşturmak ve katılmak için bu etkinliğe biletin olduğunu onaylaman gerekir."
                 : "Bu etkinliğe giden sürücülerin paylaştığı yolculuklar. Yolculuk oluşturmak ve katılmak için etkinliğin biletini doğrulamış olmalısın."}
             </p>
+            {interest.going > 0 || interest.seeking > 0 ? (
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-sun/15 p-4 text-sm text-ink">
+                <span className="inline-flex items-center gap-2 font-bold">
+                  <Icon name="users" className="h-4 w-4 text-violet" />
+                  {interest.going > 0
+                    ? `${interest.going} kişi bu etkinliğe gidiyor`
+                    : "Bu etkinliğe gidenler yolculuk arıyor"}
+                </span>
+                {interest.seeking > 0 && (
+                  <span className="font-bold text-coral-ink">
+                    {interest.seeking} kişi dönüş için yolculuk arıyor
+                  </span>
+                )}
+                {interest.seeking > 0 && user?.role === "driver" && !blocked && (
+                  <span className="text-muted">
+                    Yolculuk açarsan onlara hemen haber veriyoruz.
+                  </span>
+                )}
+              </div>
+            ) : null}
             {blocked ? (
               <p className="mt-4 rounded-2xl bg-surface p-4 text-sm text-muted">
                 {rideBlockMessages[blocked]}
