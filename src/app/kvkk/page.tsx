@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 // Veri sorumlusu ve başvuru adresi. Şirket kurulursa yalnızca bu iki satır değişir.
 const CONTROLLER = "Berke Utku";
-const CONTACT_EMAIL = "__KVKK_EPOSTA__";
+const CONTACT_EMAIL = "eventra.destek@gmail.com";
 const LAST_UPDATED = "1 Aralık 2026";
 
 type Section = { title: string; paragraphs?: string[]; items?: string[] };
