@@ -176,6 +176,19 @@ export default function RegisterForm() {
         <FieldError id="terms-error" message={errors.terms} />
       </div>
 
+      <p className="text-sm text-muted">
+        Kişisel verilerinin nasıl işlendiğini{" "}
+        <Link
+          href="/kvkk"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold text-violet hover:underline"
+        >
+          KVKK Aydınlatma Metni
+        </Link>
+        &apos;nde bulabilirsin.
+      </p>
+
       <button
         type="submit"
         disabled={pending}

@@ -38,6 +38,7 @@ export default async function Footer() {
             Gizlilik ve veri notu
           </Link>
           <Link href="/kullanim-kosullari" className="font-bold text-white underline-offset-4 hover:underline">Kullan&#305;m ko&#351;ullar&#305;</Link>
+          <Link href="/kvkk" className="font-bold text-white underline-offset-4 hover:underline">KVKK Aydınlatma Metni</Link>
           <span className="text-white/60">
             {real
               ? "Etkinlik görselleri biletimGO'dan alınır. Ziyaret istatistikleri çerez kullanılmadan toplanır."

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import PanelGate from "@/components/PanelGate";
 import ProfileHome from "@/components/ProfileHome";
@@ -7,6 +8,7 @@ import { listFavoriteEvents } from "@/lib/favorites";
 import { getOnboardingData } from "@/lib/onboarding";
 import { legacyTabPath } from "@/lib/panel-tabs";
 import { getProfileData, getProfileStats } from "@/lib/profile";
+import { getRecoveryCodeDate } from "@/lib/recovery-code";
 import { getRidesForDriver, getRidesForPassenger } from "@/lib/ride-queries";
 import { buildStats } from "@/lib/stats";
 
@@ -35,7 +37,7 @@ export default async function PanelPage({ searchParams }: Props) {
     return <PanelGate next="/panel" />;
   }
 
-  const [driverRides, passengerRides, favorites, onboarding, profile, profileStats] =
+  const [driverRides, passengerRides, favorites, onboarding, profile, profileStats, recoveryDate] =
     await Promise.all([
       getRidesForDriver(user.id),
       getRidesForPassenger(user.id),
@@ -43,6 +45,7 @@ export default async function PanelPage({ searchParams }: Props) {
       getOnboardingData(user.id),
       getProfileData(user.id),
       getProfileStats(user.id),
+      getRecoveryCodeDate(user.id),
     ]);
 
   if (!profile) {
@@ -55,6 +58,23 @@ export default async function PanelPage({ searchParams }: Props) {
   return (
     <main className="px-6 py-10 sm:py-16">
       <div className="mx-auto max-w-2xl">
+        {!recoveryDate && (
+          <div
+            role="status"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sun/20 p-4 ring-1 ring-sun/40"
+          >
+            <p className="text-sm text-ink">
+              <strong>Kurtarma kodun yok.</strong> Parolanı unutursan hesabına
+              ancak bu kodla geri dönebilirsin.
+            </p>
+            <Link
+              href="/panel/ayarlar#kurtarma-kodu"
+              className="rounded-full bg-violet px-4 py-2 text-sm font-bold text-white hover:bg-sky"
+            >
+              Kod oluştur
+            </Link>
+          </div>
+        )}
         <ProfileHome
           user={user}
           profile={profile}

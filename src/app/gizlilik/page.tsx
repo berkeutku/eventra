@@ -62,7 +62,7 @@ const sections: { title: string; text: string }[] = [
   },
   {
     title: "Beta sürümü",
-    text: "Eventra şu an beta (erken erişim) sürümündedir. E-posta doğrulama yok. Parolanı unutursan, Ayarlar sayfasından önceden oluşturduğun kurtarma koduyla yeni parola belirleyebilirsin; kodu güvenli bir yerde sakla. Bu sayfa kısa bir bilgilendirmedir, resmi bir gizlilik politikası ya da KVKK aydınlatma metni yerine geçmez.",
+    text: "Eventra şu an beta (erken erişim) sürümündedir. E-posta doğrulama yok. Parolanı unutursan, Ayarlar sayfasından önceden oluşturduğun kurtarma koduyla yeni parola belirleyebilirsin; kodu güvenli bir yerde sakla. Bu sayfa kısa bir bilgilendirmedir; resmî metin için KVKK Aydınlatma Metni sayfasına bak.",
   },
 ];
 
