@@ -45,14 +45,14 @@ export default async function RegisterPage() {
         <div className="mt-6 rounded-2xl bg-lilac p-4 text-sm text-muted">
           <p className="font-bold text-ink">
             <span className="mr-2 inline-block -rotate-2 rounded-md bg-sun px-2 py-0.5 text-xs font-bold text-[#412402]">
-              Demo
+              Beta
             </span>
-            Bu bir demo projedir.
+            Eventra erken erişim sürümünde.
           </p>
           <p className="mt-1">
-            Gerçek e-posta adresi ve gerçek parola kullanma. Parolan
-            şifrelenerek saklanır, ama bu proje üretim güvenliği için
-            tasarlanmadı.
+            Parolan şifrelenerek saklanır. E-posta doğrulama ve parola
+            sıfırlama henüz yok: parolanı unutma ve başka sitelerde
+            kullandığın bir parolayı kullanma.
           </p>
         </div>
 

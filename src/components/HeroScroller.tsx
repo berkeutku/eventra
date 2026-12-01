@@ -29,7 +29,7 @@ const beats = [
   {
     hand: "ve birlikte dön",
     title: "Eve birlikte var",
-    text: "Aynı yöne dönenlerle yola çık. Demo sürümde ödeme alınmaz, tutarlar tahminidir.",
+    text: "Aynı yöne dönenlerle yola çık. Eventra ödeme almaz, tutarlar tahminidir.",
   },
 ];
 

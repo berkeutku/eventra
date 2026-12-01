@@ -4,14 +4,14 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Kullanım koşulları | Eventra",
   description:
-    "Eventra demo sürümünün kullanım koşulları: hizmetin kapsamı, kullanıcı sorumlulukları ve sınırlar.",
+    "Eventra beta sürümünün kullanım koşulları: hizmetin kapsamı, kullanıcı sorumlulukları ve sınırlar.",
 };
 
 const sections: { title: string; paragraphs: string[] }[] = [
   {
     title: "1. Eventra nedir?",
     paragraphs: [
-      "Eventra, aynı etkinliğe katılan kişilerin etkinlik sonrası ortak yolculuk planlamasına yardımcı olan, geliştirme aşamasındaki bir platformdur. Şu an demo ve pilot sürümü olarak sunulmaktadır.",
+      "Eventra, aynı etkinliğe katılan kişilerin etkinlik sonrası ortak yolculuk planlamasına yardımcı olan, geliştirme aşamasındaki bir platformdur. Şu an beta (erken erişim) sürümü olarak sunulmaktadır.",
       "Eventra bir taşımacılık, taksi ya da araç kiralama hizmeti değildir. Bilet satmaz, kullanıcılardan ödeme almaz.",
     ],
   },
@@ -19,16 +19,18 @@ const sections: { title: string; paragraphs: string[] }[] = [
     title: "2. Hesap ve kullanım",
     paragraphs: [
       "Hesap oluşturarak bu koşulları kabul etmiş olursun. Hesabındaki bilgilerin doğru olmasından ve parolanı güvende tutmaktan sen sorumlusun.",
-      "Demo sürümünde gerçek e-posta adresi ve gerçek parola kullanmaman önerilir. Hesabını istediğin zaman profilinden silebilirsin.",
+      "E-posta doğrulama ve unutulan parolayı sıfırlama henüz yok; parolanı unutursan hesabına tekrar giremeyebilirsin. Başka sitelerde kullandığın bir parolayı kullanma. Hesabını istediğin zaman profilinden silebilirsin.",
       "Eventra'yı kullanmak için 18 yaşını doldurmuş olmalısın.",
       "Kayıtta belirttiğin cinsiyet bilgisinin doğru olmasından sen sorumlusun. Cinsiyetini yanlış beyan etmek yasaktır ve hesabının kısıtlanmasına ya da kapatılmasına yol açabilir. Bu bilgi bir kez belirlenir, sonradan kendin değiştiremezsin.",
     ],
   },
   {
-    title: "3. Bilet doğrulama",
+    title: "3. Bilet onayı",
     paragraphs: [
-      "Yolculuk oluşturmak ve yolculuğa katılmak için ilgili etkinliğin bilet doğrulaması istenir. Bu doğrulama şu an bir simülasyondur: kod yalnızca biçim ve sağlama karakteri açısından kontrol edilir, gerçek bir bilet sağlayıcısına ya da e-Devlet'e bağlantı yoktur.",
-      "Doğrulama rozeti, kişinin kimliğinin ya da biletinin gerçekliğinin garantisi değildir.",
+      "Yolculuk oluşturmak, yolculuğa katılmak ve yolcu talebi vermek için ilgili etkinliğe biletin olduğunu onaylaman istenir. biletimGO etkinliklerinde bu onay şu an kullanıcının kendi beyanına dayanır: Eventra biletin gerçekliğini kontrol etmez ve beyan veren kişiler \"doğrulanmadı\" etiketiyle gösterilir.",
+      "Biletin olmadığı hâlde bilet beyanında bulunmak yasaktır ve hesabın kısıtlanmasına ya da kapatılmasına yol açabilir.",
+      "Örnek etkinliklerdeki bilet kodu doğrulaması bir simülasyondur, gerçek bir bilet sağlayıcısına ya da e-Devlet'e bağlantı yoktur.",
+      "Bilet etiketleri ve rozetler, kişinin kimliğinin ya da biletinin gerçekliğinin garantisi değildir.",
     ],
   },
   {
@@ -65,7 +67,7 @@ const sections: { title: string; paragraphs: string[] }[] = [
   {
     title: "8. Bildirim ve şikâyet",
     paragraphs: [
-      "Uygunsuz bir davranışla karşılaşırsan ilgili kullanıcıyı uygulama içinden bildirebilirsin. Bildirimler incelenir, ancak demo sürümünde yanıt süresi ya da sonuç garanti edilmez.",
+      "Uygunsuz bir davranışla karşılaşırsan ilgili kullanıcıyı uygulama içinden bildirebilirsin. Bildirimler incelenir, ancak beta sürümünde yanıt süresi ya da sonuç garanti edilmez.",
     ],
   },
   {
@@ -83,7 +85,7 @@ const sections: { title: string; paragraphs: string[] }[] = [
   {
     title: "11. Sorumluluğun sınırı",
     paragraphs: [
-      "Eventra bir demo olarak \"olduğu gibi\" sunulur. Kesintisiz ya da hatasız çalışacağı, verilerin her zaman doğru olacağı garanti edilmez. Yasaların izin verdiği ölçüde Eventra, kullanıcılar arasındaki yolculuklardan, kullanıcı davranışlarından ya da hizmetin kesintiye uğramasından doğan zararlardan sorumlu tutulamaz.",
+      "Eventra beta sürümü olarak \"olduğu gibi\" sunulur. Kesintisiz ya da hatasız çalışacağı, verilerin her zaman doğru olacağı garanti edilmez. Yasaların izin verdiği ölçüde Eventra, kullanıcılar arasındaki yolculuklardan, kullanıcı davranışlarından ya da hizmetin kesintiye uğramasından doğan zararlardan sorumlu tutulamaz.",
     ],
   },
   {
@@ -109,7 +111,7 @@ export default function TermsPage() {
           Kullanım koşulları
         </h1>
         <p className="mt-3 max-w-2xl text-muted">
-          Eventra şu an bir demo ve pilot çalışma. Kullanmadan önce aşağıdaki
+          Eventra şu an beta (erken erişim) sürümünde. Kullanmadan önce aşağıdaki
           koşulları okumanı rica ederiz. Sorularını Gizlilik ve veri notu
           sayfasındaki iletişim yoluyla iletebilirsin.
         </p>

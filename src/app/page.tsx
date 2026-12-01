@@ -114,8 +114,8 @@ const moreFeatures: Feature[] = [
     status: "live",
   },
   {
-    title: "Bilet doğrulama (demo)",
-    text: "Etkinlik bilet kodu simüle edilmiş bir sağlayıcıya karşı doğrulanır. Gerçek bilet veya e-Devlet entegrasyonu yok, bu bir demodur.",
+    title: "Bilet onayı",
+    text: "Yolculuk için etkinliğe biletin olduğunu onaylarsın; onay verenler \"doğrulanmadı\" etiketiyle görünür. biletimGO ile PNR doğrulaması hazırlanıyor.",
     icon: "shield",
     status: "live",
   },
@@ -143,7 +143,7 @@ function buildFaqs(showReal: boolean) {
   return [
   {
     q: "Eventra nedir?",
-    a: "Aynı etkinliğe katılan kişileri etkinlik sonrası ortak yolculuklarda buluşturmayı hedefleyen bir yolculuk paylaşım platformu. Şu an bir demo olarak geliştiriliyor.",
+    a: "Aynı etkinliğe katılan kişileri etkinlik sonrası ortak yolculuklarda buluşturmayı hedefleyen bir yolculuk paylaşım platformu. Şu an beta (erken erişim) sürümünde.",
   },
   {
     q: "Gerçek ödeme alınıyor mu?",
@@ -157,7 +157,7 @@ function buildFaqs(showReal: boolean) {
   },
   {
     q: "Giriş bilgilerim nerede saklanıyor?",
-    a: "E-posta ve parolayla hesap oluşturabilirsin. Parolan şifrelenerek saklanır ve oturumun sunucuda tutulur. Yine de bu bir demo: gerçek e-posta adresi ve gerçek parola kullanma. E-posta doğrulama ve parola sıfırlama henüz yok.",
+    a: "E-posta ve parolayla hesap oluşturabilirsin. Parolan şifrelenerek saklanır ve oturumun sunucuda tutulur. E-posta doğrulama ve parola sıfırlama henüz yok; parolanı unutma ve başka sitelerde kullandığın bir parolayı kullanma.",
   },
   {
     q: "Hangi etkinlikler listeleniyor?",
@@ -377,7 +377,7 @@ export default async function HomePage() {
             Neler yapabiliyorsun?
           </h2>
           <p className="mt-3 max-w-xl text-muted">
-            Hangi özellikler bugün çalışıyor, hangileri demo. Hiçbirini
+            Hangi özellikler bugün çalışıyor, hangileri hazırlanıyor. Hiçbirini
             olduğundan farklı göstermiyoruz.
           </p>
 

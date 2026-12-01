@@ -18,7 +18,7 @@ const sections: { title: string; text: string }[] = [
   },
   {
     title: "Yolculuk ve etkinlik verilerin",
-    text: "Oluşturduğun ya da katıldığın yolculuklar, favori etkinliklerin, bildirimlerin ve (demo) bilet doğrulama kaydın saklanır. Yolculuk oluşturmak ve yolculuğa katılmak için o etkinliğin biletini doğrulamış olman gerekir. Demo etkinliklerde bu doğrulama bir simülasyondur, gerçek bir bilet sağlayıcıya sorulmaz. Bilet kodunun kendisi değil yalnızca özeti tutulur. Yolcu adları yalnızca ilgili yolculuğun sürücüsüne ve o yolculuğa katılan yolculara gösterilir.",
+    text: "Oluşturduğun ya da katıldığın yolculuklar, favori etkinliklerin, bildirimlerin ve bilet kaydın saklanır. Yolculuk oluşturmak ve yolculuğa katılmak için o etkinliğe biletin olduğunu onaylaman gerekir. biletimGO etkinliklerinde bu onay şu an senin beyanındır: biletimGO'ya sorulmaz, yalnızca yolculuklarda adının yanında \"doğrulanmadı\" etiketi olarak görünür. Örnek etkinliklerdeki bilet kodu doğrulaması bir simülasyondur; kodun kendisi değil yalnızca özeti tutulur. Yolcu adları yalnızca ilgili yolculuğun sürücüsüne ve o yolculuğa katılan yolculara gösterilir.",
   },
   {
     title: "Harita ve konum bilgisi",
@@ -30,7 +30,7 @@ const sections: { title: string; text: string }[] = [
   },
   {
     title: "Yolcu talepleri",
-    text: "Yolcu talebi verirsen varış yerin, tercih ettiğin saat, kişi sayın ve notun saklanır. Talep yalnızca bileti doğrulanmış, giriş yapmış kullanıcılara ve yalnızca ilk adınla gösterilir. Başkalarına yalnızca talep sayısı görünür. Talebe telefon, e-posta ya da bağlantı yazılamaz. Talebini istediğin zaman silebilirsin, bir yolculuğa katılınca da kendiliğinden silinir.",
+    text: "Yolcu talebi verirsen varış yerin, tercih ettiğin saat, kişi sayın ve notun saklanır. Talep yalnızca bilet onayı vermiş, giriş yapmış kullanıcılara ve yalnızca ilk adınla gösterilir. Başkalarına yalnızca talep sayısı görünür. Talebe telefon, e-posta ya da bağlantı yazılamaz. Talebini istediğin zaman silebilirsin, bir yolculuğa katılınca da kendiliğinden silinir.",
   },
   {
     title: "Puanlama ve şikâyetler",
@@ -61,8 +61,8 @@ const sections: { title: string; text: string }[] = [
     text: "Profil, Ayarlar sayfasından parolanla hesabını silebilirsin. Hesabın, yolculukların ve harita bilgileri, katılımların, sohbet mesajların, yolcu talepların, favorilerin, bildirimlerin, bildirim tercihlerin, verdiğin ve hakkındaki puanlar ile şikâyetler ve bildirim abonelikleri birlikte silinir. Yolculuğuna katılmış kişilere iptal bildirimi gider.",
   },
   {
-    title: "Bu bir demo",
-    text: "Eventra şu an demo sürümündedir. Gerçek e-posta adresi ve gerçek parola kullanma. E-posta doğrulama ve unutulan parolayı sıfırlama yoktur. Bu sayfa kısa bir bilgilendirmedir, resmi bir gizlilik politikası ya da aydınlatma metni yerine geçmez.",
+    title: "Beta sürümü",
+    text: "Eventra şu an beta (erken erişim) sürümündedir. E-posta doğrulama ve unutulan parolayı sıfırlama henüz yok; parolanı unutursan hesabına tekrar giremeyebilirsin. Başka sitelerde kullandığın bir parolayı kullanma. Bu sayfa kısa bir bilgilendirmedir, resmi bir gizlilik politikası ya da KVKK aydınlatma metni yerine geçmez.",
   },
 ];
 

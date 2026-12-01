@@ -85,7 +85,7 @@ export default function RegisterForm() {
           type="text"
           autoComplete="off"
           defaultValue={state.values?.name}
-          placeholder="Örn. Demo Kullanıcı"
+          placeholder="Örn. Elif Yılmaz"
           aria-invalid={errors.name ? true : undefined}
           aria-describedby={errors.name ? "name-error" : undefined}
           className={`${inputClass} ${errors.name ? "border-coral" : "border-line"}`}
@@ -103,7 +103,7 @@ export default function RegisterForm() {
           type="email"
           autoComplete="off"
           defaultValue={state.values?.email}
-          placeholder="demo1@example.com"
+          placeholder="ornek@eposta.com"
           aria-invalid={errors.email ? true : undefined}
           aria-describedby={errors.email ? "email-error" : "email-hint"}
           className={`${inputClass} ${errors.email ? "border-coral" : "border-line"}`}
@@ -134,7 +134,7 @@ export default function RegisterForm() {
           <FieldError id="password-error" message={errors.password} />
         ) : (
           <p id="password-hint" className="mt-2 text-sm text-muted">
-            En az 8 karakter. Gerçek parolanı kullanma, bu bir demo.
+            En az 8 karakter. Başka sitelerde kullandığın bir parolayı kullanma.
           </p>
         )}
       </div>

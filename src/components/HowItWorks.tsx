@@ -23,7 +23,7 @@ const passengerStory: Chapter[] = [
       "Elif cumartesi akşamı bir konsere gidecek ama dönüşte gece yarısı tek başına yol bulmayı düşünmek canını sıkıyor. Eventra'ya girip hesap açıyor.",
     details: [
       "Kayıtta ilk soru cinsiyetin (kadın / erkek). Bu bilgi, “yalnızca kadınlarla” ya da “yalnızca erkeklerle” yolculuk seçeneğinin çalışması içindir; profilinde görünür ve kayıttan sonra değiştirilemez. Kendi beyanına dayanır, belgeyle doğrulanmaz.",
-      "Ad, e-posta ve parola yeterli. Parolan şifrelenerek saklanır. Eventra şu an bir demo: gerçek e-posta adresi ve gerçek bir parola kullanma.",
+      "Ad, e-posta ve parola yeterli. Parolan şifrelenerek saklanır. E-posta doğrulama ve parola sıfırlama henüz yok; başka sitelerde kullandığın bir parolayı kullanma ve parolanı unutma.",
       "İstersen Profilim sayfasında fotoğraf, kısa bir tanıtım yazısı, şehir ve ilgi alanları ekleyebilirsin. Zorunlu değil ama diğer yolcular seni tanıdıkça güven artar. Fotoğrafın ve profilin yalnızca giriş yapmış kullanıcılara görünür; arama motorlarında çıkmaz.",
     ],
     icon: "user",
@@ -31,14 +31,13 @@ const passengerStory: Chapter[] = [
   },
   {
     time: "Etkinlik sayfası",
-    title: "Etkinliği bul ve biletini doğrula",
+    title: "Etkinliği bul ve biletini onayla",
     story:
       "Elif etkinlik listesinden konserini buluyor ve sayfasını açıyor. Yolculuklara katılabilmek için önce o etkinliğe gerçekten gideceğini göstermesi gerekiyor.",
     details: [
-      "Etkinlik sayfasındaki bilet doğrulama bölümüne bilet kodunu (PNR) giriyorsun. Kod “EVT” ile başlar, ardından 6 karakter gelir; boşluk ve tire fark etmez.",
-      "Bu doğrulama şu an simülasyondur: kod yalnızca biçim ve sağlama karakteri açısından denenir, gerçek bir bilet servisine sorulmaz. Demo için deneme kodu üretebilirsin.",
-      "Doğrulama olmadan ne yolculuk oluşturabilir ne de bir yolculuğa katılabilirsin. Bu kural sunucuda da denetlenir; ekranı atlatarak aşılamaz.",
-      "Gerçek (iş ortağı) etkinliklerde yolculuk, gerçek bilet doğrulaması hazır olana kadar kapalıdır; sayfada bunu açıkça görürsün.",
+      "Etkinlik sayfasındaki “Biletin var mı?” bölümünde bu etkinliğe biletin olduğunu onaylıyorsun. Henüz biletin yoksa aynı yerden biletimGO'ya geçip alabilirsin.",
+      "biletimGO ile bilet (PNR) doğrulaması hazırlanıyor. O zamana kadar onay senin beyanına dayanır ve adının yanında “Bilet beyanı · doğrulanmadı” etiketi görünür. Yanlış beyan hesabının kapatılmasına yol açabilir.",
+      "Bu onay olmadan ne yolculuk oluşturabilir ne de bir yolculuğa katılabilirsin. Bu kural sunucuda da denetlenir; ekranı atlatarak aşılamaz.",
     ],
     icon: "ticket",
     tint: "bg-peach text-coral-ink",
@@ -64,7 +63,7 @@ const passengerStory: Chapter[] = [
       "Elif “Katıl” diyor. Aynı anda başka biri de son koltuğa basmış olsa bile sistem yalnızca birine yer verir; diğerine nazik bir uyarı gösterir.",
     details: [
       "Katılma işlemi sunucuda kilitli çalışır: koltuk sayısı asla aşılmaz, aynı koltuğa iki kişi yazılmaz.",
-      "Bilet doğrulaman ve yolculuğun cinsiyet tercihi katılma anında bir kez daha denetlenir.",
+      "Bilet onayın ve yolculuğun cinsiyet tercihi katılma anında bir kez daha denetlenir.",
       "Planın değişirse yolculuktan ayrılabilirsin; koltuk hemen başkasına açılır.",
       "Aradığın yolculuk yoksa boş dönmen gerekmiyor: etkinlik için bir talep bırakırsın, uygun bir yolculuk açıldığında bildirim alırsın (bildirimler uygulama içinde ve izin verirsen telefonuna push olarak gelir; e-posta gönderilmez).",
     ],
@@ -101,12 +100,12 @@ const passengerStory: Chapter[] = [
 const driverStory: Chapter[] = [
   {
     time: "Hazırlık",
-    title: "Hesap ve bilet doğrulama",
+    title: "Hesap ve bilet onayı",
     story:
       "Mert aynı konsere arabasıyla gidiyor ve dönüşte boş koltukları var. Yakıt masrafını paylaşabileceği insanlar arıyor.",
     details: [
       "Hesap açarken cinsiyetini seçersin; bu, yolculuğuna kimlerin katılabileceğini belirleyen seçeneklerin temelidir.",
-      "Yolculuk açabilmek için önce o etkinliğin biletini doğrulaman gerekir (şu an demo simülasyonu). Sürücü olmak ayrı bir hesap istemez: aynı hesapla hem yolcu hem sürücü olabilirsin.",
+      "Yolculuk açabilmek için önce o etkinliğe biletin olduğunu onaylaman gerekir (biletimGO doğrulaması gelene kadar beyanla). Sürücü olmak ayrı bir hesap istemez: aynı hesapla hem yolcu hem sürücü olabilirsin.",
       "Eventra ehliyet ya da araç belgesi doğrulamaz. Sürüş sorumluluğu sürücüdedir; ehliyetin ve aracın yasal olarak kullanıma uygun olması senin beyanındır.",
     ],
     icon: "ticket",
@@ -214,7 +213,7 @@ const honest: { label: string; items: string[] }[] = [
     items: [
       "Para toplamaz, ödeme veya komisyon almaz.",
       "Sürücünün ehliyetini, aracını ya da kimliğini doğrulamaz.",
-      "Gerçek bilet servisine bağlı değildir; bilet doğrulaması bir demodur.",
+      "Biletleri henüz biletimGO'ya sorarak doğrulamaz; şimdilik kullanıcı beyanı esastır.",
       "7/24 canlı destek vermez; acil durumda 112'yi ara.",
     ],
   },
@@ -366,8 +365,8 @@ export default function HowItWorks() {
         </div>
 
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted">
-          Eventra şu an bir demodur. Etkinlikler ve bilet doğrulaması kurgusaldır;
-          amaç, yolculuk deneyiminin nasıl çalışacağını göstermektir.
+          Eventra şu an beta sürümünde. Etkinlikler biletimGO&apos;dan gelir;
+          bilet onayı, biletimGO doğrulaması hazır olana kadar kullanıcı beyanına dayanır.
         </p>
 
         <div className="mt-6 text-center">

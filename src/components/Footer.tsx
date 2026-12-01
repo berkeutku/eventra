@@ -17,7 +17,7 @@ export default async function Footer() {
           </div>
           <p className="max-w-md text-sm leading-relaxed text-white/65">
             {real
-              ? "Eventra bir demo sürümüdür. Yolculuklar gerçek ödeme ya da kimlik doğrulaması içermez, masraf paylaşımı tahminidir. Gerçek etkinlik bilgileri iş ortağımız biletimGO'dan alınır, bilet satışı Eventra tarafından değil biletimGO üzerinden yapılır."
+              ? "Eventra beta sürümündedir. Ödeme almaz ve kimlik doğrulamaz, masraf paylaşımı tahminidir. Etkinlik bilgileri iş ortağımız biletimGO'dan alınır, bilet satışı Eventra tarafından değil biletimGO üzerinden yapılır."
               : "Eventra demo sürümüdür. Gerçek yolculuk, ödeme veya kimlik doğrulama hizmeti sunmaz. Bilet doğrulama ve masraf paylaşımı simülasyondur."}
           </p>
         </div>
@@ -40,7 +40,7 @@ export default async function Footer() {
           <Link href="/kullanim-kosullari" className="font-bold text-white underline-offset-4 hover:underline">Kullan&#305;m ko&#351;ullar&#305;</Link>
           <span className="text-white/60">
             {real
-              ? "Demo etkinlik etiketli etkinlikler ve görselleri kurgusaldır. Ziyaret istatistikleri çerez kullanılmadan toplanır."
+              ? "Etkinlik görselleri biletimGO'dan alınır. Ziyaret istatistikleri çerez kullanılmadan toplanır."
               : "Etkinlikler kurgusaldır, etkinlik görselleri temsilidir. Ziyaret istatistikleri çerez kullanılmadan toplanır."}
           </span>
         </div>
