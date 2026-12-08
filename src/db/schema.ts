@@ -245,6 +245,7 @@ export const notificationType = pgEnum("notification_type", [
   "profile_moderated",
   "event_new_ride",
   "ticket_revoked",
+  "ride_reminder",
 ]);
 
 // Uygulama içi bildirimler. Her bildirimin tek bir alıcısı vardır.

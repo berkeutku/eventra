@@ -24,6 +24,7 @@ const typeMeta: Record<string, Meta> = {
   ride_cancelled: { icon: "car", tint: "bg-peach text-coral-ink" },
   ride_updated: { icon: "clock", tint: "bg-lilac text-violet" },
   event_new_ride: { icon: "car", tint: "bg-sun/25 text-ink" },
+  ride_reminder: { icon: "clock", tint: "bg-sea text-mint-ink" },
 };
 
 const defaultMeta: Meta = { icon: "users", tint: "bg-lilac text-violet" };

@@ -12,7 +12,8 @@ export type NotificationType = "ride_joined" | "ride_left" | "ride_cancelled"
   | "ride_status"
   | "profile_moderated"
   | "event_new_ride"
-  | "ticket_revoked";
+  | "ticket_revoked"
+  | "ride_reminder";
 
 export type NotificationItem = {
   id: string;

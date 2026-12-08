@@ -183,6 +183,13 @@
       "when": 1796125092248,
       "tag": "0025_event_ride_ve_beyan",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796722292841,
+      "tag": "0026_ride_reminder",
+      "breakpoints": true
     }
   ]
 }
