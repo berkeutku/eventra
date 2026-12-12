@@ -8,6 +8,7 @@ import {
   listFavoriteEvents,
   setFavorite,
 } from "../src/lib/favorites";
+import { getShowRealEventsInfo } from "../src/lib/app-settings";
 
 let passed = 0;
 let failed = 0;
@@ -86,11 +87,19 @@ async function main() {
 
     check("gerçek etkinlik favorilenebilir (kayıt düzeyinde)", (await setFavorite(userA.id, tempId, true)) === "added");
 
-    delete process.env.SHOW_REAL_EVENTS;
-    check("bayrak kapalıyken gerçek etkinlik listede görünmez", !(await listFavoriteEvents(userA.id)).some((item) => item.id === tempId));
+    // Yönetim panelinden kaydedilmiş bir ayar varsa ortam değişkeni değil o geçerlidir.
+    // Canlı siteyi etkilememek için ayarı değiştirmeyiz; yalnızca ona uyulduğunu kontrol ederiz.
+    const setting = await getShowRealEventsInfo();
+    if (setting.fromDatabase) {
+      const visible = (await listFavoriteEvents(userA.id)).some((item) => item.id === tempId);
+      check("gerçek etkinliğin görünürlüğü yönetim ayarına uyar", visible === setting.enabled);
+    } else {
+      delete process.env.SHOW_REAL_EVENTS;
+      check("bayrak kapalıyken gerçek etkinlik listede görünmez", !(await listFavoriteEvents(userA.id)).some((item) => item.id === tempId));
 
-    process.env.SHOW_REAL_EVENTS = "1";
-    check("bayrak açıkken gerçek etkinlik listede görünür", (await listFavoriteEvents(userA.id)).some((item) => item.id === tempId));
+      process.env.SHOW_REAL_EVENTS = "1";
+      check("bayrak açıkken gerçek etkinlik listede görünür", (await listFavoriteEvents(userA.id)).some((item) => item.id === tempId));
+    }
 
     await setFavorite(userA.id, tempId, false);
     check("yeniden ekleme sınırı", (await setFavorite(userA.id, demo.id, true, 1)) === "added");

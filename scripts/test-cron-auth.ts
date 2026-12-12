@@ -39,7 +39,13 @@ check("route konsola hiçbir şey yazmaz (sızıntı riski)", !/console\./.test(
 check("route anahtarı yalnızca ortamdan okur", /process\.env\.CRON_SECRET/.test(route) && /process\.env\.BILETIMGO_API_TOKEN/.test(route));
 
 const config = JSON.parse(readFileSync(path.join(process.cwd(), "vercel.json"), "utf8")) as { crons?: { path: string; schedule: string }[] };
-check("vercel.json tek ve günlük bir cron tanımlar (Hobby sınırı)", config.crons?.length === 1 && config.crons[0].path === "/api/cron/biletimgo" && /^\d{1,2} \d{1,2} \* \* \*$/.test(config.crons[0].schedule));
+// biletimGO senkronu yerel zamanlanmış görevle çalışır; Vercel'de yalnızca hatırlatma cron'u var.
+const CRON_ROUTES = ["/api/cron/biletimgo", "/api/cron/hatirlatma"];
+check(
+  "vercel.json cron'ları günde bir kez çalışır ve var olan adreslere gider (Hobby sınırı)",
+  (config.crons?.length ?? 0) >= 1 &&
+    (config.crons ?? []).every((cron) => CRON_ROUTES.includes(cron.path) && /^\d{1,2} \d{1,2} \* \* \*$/.test(cron.schedule)),
+);
 
 console.log(`\n${passed} test geçti, ${failed} test başarısız.`);
 

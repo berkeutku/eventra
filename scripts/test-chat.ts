@@ -57,13 +57,11 @@ async function main() {
   check("geçersiz tarih salt okunur sayılır", chatPhase({ startsAt: "bozuk" }) === "readonly");
 
   // Veritabanı
-  const [demo] = await db.select({ id: events.id }).from(events).where(eq(events.source, "demo")).limit(1);
-
-  if (!demo) {
-    throw new Error("Demo etkinlik yok.");
-  }
-
+  // Örnek etkinliklerin tarihleri zamanla geçer ve sohbet salt okunur olur;
+  // bu yüzden test, 2 gün sonrasına kendi geçici örnek etkinliğini oluşturur.
   const stamp = Date.now();
+  const demo = { id: `demotestchat${stamp}` };
+  await db.insert(events).values({ id: demo.id, externalId: `c${stamp}d`, title: "Sohbet test", category: "other", city: "Test", venue: "Test", description: "Test", source: "demo", isActive: true, startsAt: new Date(Date.now() + 2 * DAY) });
   const realId = `bgotestchat${stamp}-real`;
   const created = await db
     .insert(users)
@@ -186,6 +184,8 @@ async function main() {
     await db.delete(rides).where(eq(rides.driverId, d.id));
     await db.delete(events).where(eq(events.id, realId));
     await db.delete(users).where(inArray(users.id, created.map((user) => user.id)));
+    await db.delete(ticketVerifications).where(eq(ticketVerifications.eventId, demo.id));
+    await db.delete(events).where(eq(events.id, demo.id));
   }
 
   console.log(`\n${passed} test geçti, ${failed} test başarısız.`);
