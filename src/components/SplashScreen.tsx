@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { SPLASH_ATTRIBUTE } from "@/lib/splash-rules";
 
-// Web ve PWA açılışında oturum başına bir kez, 3 saniyelik açılış görseli.
+// Web ve PWA açılışında oturum başına bir kez, kısa (1,2 sn) açılış görseli.
 // Görünürlüğü <html data-splash="1"> işaretine bağlıdır (bkz. layout.tsx ve globals.css);
 // işaret yoksa görsel hiç gösterilmez ve sayfa hemen kullanılabilir.
 export default function SplashScreen() {

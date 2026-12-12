@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { useAuthUser } from "@/components/AuthProvider";
 import Icon, { type IconName } from "@/components/Icons";
 import { UnreadBadge } from "@/components/UnreadProvider";
@@ -17,6 +18,9 @@ type Tab = {
 export default function BottomNav() {
   const pathname = usePathname();
   const user = useAuthUser();
+  // Dokunulan sekme, sayfa daha yüklenmeden hemen seçili görünür.
+  const [pending, setPending] = useState<{ href: string; from: string } | null>(null);
+  const pendingHref = pending && pending.from === pathname ? pending.href : null;
 
   const tabs: Tab[] = [
     { label: "Ana Sayfa", href: "/", icon: "home", active: pathname === "/" },
@@ -53,18 +57,23 @@ export default function BottomNav() {
       <ul
         className={`mx-auto grid max-w-md ${user ? "grid-cols-4" : "grid-cols-3"}`}
       >
-        {tabs.map((tab) => (
+        {tabs.map((tab) => {
+          const active = pendingHref ? tab.href === pendingHref : tab.active;
+          return (
           <li key={tab.label}>
             <Link
               href={tab.href}
               aria-current={tab.active ? "page" : undefined}
-              className={`flex flex-col items-center gap-1 py-3 text-xs font-bold transition-colors ${
-                tab.active ? "text-violet" : "text-muted"
+              onClick={() => {
+                if (!tab.active) setPending({ href: tab.href, from: pathname });
+              }}
+              className={`flex select-none flex-col items-center gap-1 py-3 text-xs font-bold transition-colors active:opacity-70 ${
+                active ? "text-violet" : "text-muted"
               }`}
             >
               <span
                 className={`relative grid h-8 w-14 place-items-center rounded-full transition-colors ${
-                  tab.active ? "bg-lilac" : ""
+                  active ? "bg-lilac" : ""
                 }`}
               >
                 <Icon name={tab.icon} className="h-5 w-5" />
@@ -73,7 +82,8 @@ export default function BottomNav() {
               {tab.label}
             </Link>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </nav>
   );

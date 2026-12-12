@@ -119,19 +119,19 @@ p {
     transform: scale(1.06);
   }
 }
-/* Açılış görseli: oturum başına bir kez, 3 saniye. Saf CSS ile kendiliğinden kaybolur. */
+/* Açılış görseli: oturum başına bir kez, 1,2 saniye. Saf CSS ile kendiliğinden kaybolur. */
 #eventra-splash {
   display: none;
 }
 
 html[data-splash="1"] #eventra-splash {
   display: flex;
-  animation: splash-life 3s ease forwards;
+  animation: splash-life 1.2s ease forwards;
 }
 
 @keyframes splash-life {
   0%,
-  88% {
+  75% {
     opacity: 1;
     visibility: visible;
   }
@@ -151,23 +151,23 @@ html[data-splash="1"] #eventra-splash {
 }
 
 html[data-splash="1"] .splash-logo {
-  animation: splash-pop 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  animation: splash-pop 0.55s cubic-bezier(0.2, 0.9, 0.2, 1) both;
 }
 
 html[data-splash="1"] .splash-word {
-  animation: splash-rise 0.8s ease 0.55s both;
+  animation: splash-rise 0.45s ease 0.2s both;
 }
 
 html[data-splash="1"] .splash-tag {
-  animation: splash-rise 0.8s ease 1s both;
+  animation: splash-rise 0.45s ease 0.35s both;
 }
 
 html[data-splash="1"] .splash-bar {
-  animation: splash-bar 2.6s linear 0.2s both;
+  animation: splash-bar 0.95s linear 0.05s both;
 }
 
 html[data-splash="1"] .splash-glow {
-  animation: splash-glow 3s ease-in-out both;
+  animation: splash-glow 1.2s ease-in-out both;
 }
 
 @keyframes splash-pop {
@@ -213,7 +213,7 @@ html[data-splash="1"] .splash-glow {
 
 @media (prefers-reduced-motion: reduce) {
   html[data-splash="1"] #eventra-splash {
-    animation-duration: 1.6s;
+    animation-duration: 0.8s;
   }
 
   html[data-splash="1"] .splash-logo,
@@ -222,5 +222,82 @@ html[data-splash="1"] .splash-glow {
   html[data-splash="1"] .splash-bar,
   html[data-splash="1"] .splash-glow {
     animation: none;
+  }
+}
+
+/* Uygulama hissi: dokunmada gecikme yok, PWA'da sayfa lastik gibi esnemez. */
+a,
+button,
+summary,
+label,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  p,
+  li,
+  h1,
+  h2,
+  h3 {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Sayfa geçişi: dokunur dokunmaz üstte ince bir ilerleme çubuğu. */
+.nav-progress {
+  transform-origin: left;
+  animation:
+    nav-progress-in 0.15s ease 0.1s both,
+    nav-progress-grow 8s cubic-bezier(0.1, 0.7, 0.2, 1) 0.1s both;
+}
+
+@keyframes nav-progress-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nav-progress-grow {
+  from {
+    transform: scaleX(0.08);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}
+
+/* Yeni sayfa içeriği yumuşakça belirir. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 0.22s ease-out both;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

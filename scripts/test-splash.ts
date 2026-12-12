@@ -58,7 +58,7 @@ check("aynı oturumda ikinci kez gösterilmez", second.has(SPLASH_ATTRIBUTE) ===
 const blocked = run(null);
 check("oturum belleği kapalıysa hata vermez ve göstermez", blocked.has(SPLASH_ATTRIBUTE) === false);
 
-check("süre 3 saniye", SPLASH_DURATION_MS === 3000);
+check("süre 1,2 saniye", SPLASH_DURATION_MS === 1200);
 check("anahtar adı boş değil", SPLASH_STORAGE_KEY.length > 0);
 
 console.log(`${passed} test geçti, ${failed} test başarısız`);

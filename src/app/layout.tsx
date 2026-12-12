@@ -5,6 +5,8 @@ import AuthProvider from "@/components/AuthProvider";
 import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import NavProgress from "@/components/NavProgress";
+import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import SplashScreen from "@/components/SplashScreen";
@@ -97,6 +99,9 @@ export default async function RootLayout({
       <body className="flex min-h-screen flex-col pb-[calc(4.75rem_+_env(safe-area-inset-bottom))] antialiased sm:pb-0">
         <script dangerouslySetInnerHTML={{ __html: SPLASH_INLINE_SCRIPT }} />
         <SplashScreen />
+        <Suspense fallback={null}>
+          <NavProgress />
+        </Suspense>
         <AuthProvider user={user}>
           <UnreadProvider initial={unread}>
             <ToastProvider>
