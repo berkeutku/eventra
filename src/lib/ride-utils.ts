@@ -18,6 +18,7 @@ export type RideItem = {
   driverVerified: boolean; // sürücü bu etkinlik için (demo) bilet doğrulamış mı
   driverRating?: number | null; // sürücünün ortalama puanı (1-5), puan yoksa boş
   driverRatingCount?: number; // sürücünün aldığı değerlendirme sayısı
+  driverTripCount?: number; // sürücünün Eventra'da açtığı toplam yolculuk sayısı
   genderPolicy?: RidePolicy; // karma, yalnızca kadınlar ya da yalnızca erkekler
   driverGender?: Gender | null; // sürücünün kendi beyanı
   driverId?: string; // sürücünün hesap numarası (profil bağlantısı için)

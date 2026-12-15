@@ -414,6 +414,7 @@ export default async function RideDetailPage({ params, searchParams }: Props) {
               <DriverRating
                 rating={ride.driverRating}
                 count={ride.driverRatingCount}
+                trips={ride.driverTripCount}
                 tone="light"
               />
             </p>

@@ -8,6 +8,7 @@ import DriverRating from "@/components/DriverRating";
 import { GenderChip, PolicyBadge } from "@/components/GenderUi";
 import JoinCelebration from "@/components/JoinCelebration";
 import JoinRideButton from "@/components/JoinRideButton";
+import FavoriteButton from "@/components/FavoriteButton";
 import VerifiedBadge from "@/components/VerifiedBadge";
 import { joinPolicyMessage } from "@/lib/gender-rules";
 import { scoreRides, type ScoredRide } from "@/lib/matching";
@@ -262,6 +263,7 @@ function RideCard({
             <DriverRating
               rating={ride.driverRating}
               count={ride.driverRatingCount}
+              trips={ride.driverTripCount}
             />
           </p>
           <PolicyBadge policy={ride.genderPolicy} className="mt-2" />
@@ -348,80 +350,73 @@ function RideCard({
 function EmptyRides({
   eventId,
   gate,
+  following,
+  going,
 }: {
   eventId: string;
   gate: TicketGate;
+  following: boolean;
+  going: number;
 }) {
   const user = useAuthUser();
+  const createHref = `/events/${eventId}/yolculuk-olustur`;
+
+  // Sol kart: arabası olan için "ilk yolculuğu sen başlat".
+  let driverAction: { href: string; label: string; note?: string };
+  if (!user) {
+    driverAction = { href: `/giris?next=${createHref}`, label: "İlk yolculuğu başlat" };
+  } else if (user.role !== "driver") {
+    driverAction = {
+      href: "/panel",
+      label: "Sürücü rolüne geç",
+      note: "Yolculuk açmak için profilinden Sürücü rolüne geçmen yeterli.",
+    };
+  } else if (gate !== "ok") {
+    driverAction = {
+      href: `/events/${eventId}#bilet`,
+      label: gateLinkLabel(gate) ?? "Bilet adımına git",
+      note: gateMessages.create[gate],
+    };
+  } else {
+    driverAction = { href: createHref, label: "İlk yolculuğu başlat" };
+  }
 
   return (
-    <div className="mt-8 rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-black/5 sm:p-8">
-      <TicketArt />
-      <p className="mt-3 text-lg font-extrabold text-ink">
-        Bu etkinlik için henüz yolculuk yok
-      </p>
+    <div className="mt-8 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-8">
+      <div className="text-center">
+        <TicketArt />
+        <p className="mt-3 text-lg font-extrabold text-ink">Bu etkinlik için henüz yolculuk yok</p>
+        <p className="mx-auto mt-1 max-w-md text-sm text-muted">
+          {going > 0
+            ? `${going} kişi bu etkinliğe gidiyor. İlk adımı sen at, birbirinizi burada bulun.`
+            : "İlk adımı sen at: aynı etkinliğe gidenler birbirini burada bulur."}
+        </p>
+      </div>
 
-      {!user && (
-        <>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-            Hesap oluştur, bilet adımını tamamla, Sürücü rolüne geçip ilk yolculuğu
-            sen aç ya da başkası bir yolculuk açtığında katıl.
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-col rounded-2xl bg-lilac/60 p-5">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-violet">Arabanla mı gidiyorsun?</p>
+          <p className="mt-1 font-extrabold text-ink">İlk yolculuğu sen başlat</p>
+          <p className="mt-1 flex-1 text-sm text-muted">
+            {driverAction.note ??
+              "Boş koltuklarını paylaş, yol masrafını bölüş. Yolculuk açınca bu etkinliğe gidenlere haber veriyoruz."}
           </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <Link href="/kayit" className={primaryLink}>
-              Kayıt ol
-            </Link>
-            <Link href={`/giris?next=/events/${eventId}`} className={secondaryLink}>
-              Giriş yap
-            </Link>
-          </div>
-        </>
-      )}
+          <Link href={driverAction.href} className={`${primaryLink} mt-4 self-start`}>
+            {driverAction.label}
+          </Link>
+        </div>
 
-      {user?.role === "driver" &&
-        (gate === "ok" ? (
-          <>
-            <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-              İlk adım senden gelsin: yolculuğu oluştur, aynı etkinliğe
-              gidenler seni burada bulsun.
-            </p>
-            <div className="mt-5 flex justify-center">
-              <Link
-                href={`/events/${eventId}/yolculuk-olustur`}
-                className={primaryLink}
-              >
-                Yolculuk oluştur
-              </Link>
-            </div>
-          </>
-        ) : (
-          <>
-            <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-              {gateMessages.create[gate]}
-            </p>
-            {gateLinkLabel(gate) && (
-              <div className="mt-5 flex justify-center">
-                <Link href={`/events/${eventId}#bilet`} className={primaryLink}>
-                  {gateLinkLabel(gate)}
-                </Link>
-              </div>
-            )}
-          </>
-        ))}
-
-      {user?.role === "passenger" && (
-        <>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-            Bir sürücü yolculuk açtığında burada görünecek. Sen de yolculuk
-            oluşturmak istersen profilinden Sürücü rolüne geçebilirsin.
+        <div className="flex flex-col rounded-2xl bg-sea/60 p-5">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-mint-ink">Araban yok mu?</p>
+          <p className="mt-1 font-extrabold text-ink">Yolculuk açılınca haber al</p>
+          <p className="mt-1 flex-1 text-sm text-muted">
+            &quot;Ben de gidiyorum&quot; de; bu etkinliğe biri yolculuk açtığında sana bildirim gelsin.
           </p>
-          <div className="mt-5 flex justify-center">
-            <Link href="/panel" className={secondaryLink}>
-              Profile git
-            </Link>
+          <div className="mt-4">
+            <FavoriteButton eventId={eventId} initial={following} loggedIn={Boolean(user)} />
           </div>
-        </>
-      )}
+        </div>
+      </div>
     </div>
   );
 }
@@ -431,11 +426,15 @@ export default function RideList({
   eventId,
   gate,
   isReal = false,
+  following = false,
+  going = 0,
 }: {
   rides: RideItem[];
   eventId: string;
   gate: TicketGate;
   isReal?: boolean;
+  following?: boolean;
+  going?: number;
 }) {
   const [query, setQuery] = useState("");
   const [minSeats, setMinSeats] = useState("0");
@@ -449,7 +448,7 @@ export default function RideList({
   );
 
   if (rides.length === 0) {
-    return <EmptyRides eventId={eventId} gate={gate} />;
+    return <EmptyRides eventId={eventId} gate={gate} following={following} going={going} />;
   }
 
   const hasPreference = destination.trim() !== "" || preferredTime !== "";

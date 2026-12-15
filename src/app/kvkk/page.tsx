@@ -63,7 +63,7 @@ const sections: Section[] = [
       "Diğer kullanıcılar: hizmetin doğası gereği adın, profilin, sürücü puan ortalaman ve yolculuk bilgilerin (buluşma noktası dâhil) giriş yapmış kullanıcılara; yolcu adları ve sohbet mesajları yalnızca ilgili yolculuktaki kişilere gösterilir.",
       "Hizmet sağlayıcılar (veri işleyenler): barındırma için Vercel Inc., veritabanı için Neon; harita ve rota için OpenFreeMap, OpenStreetMap Nominatim ve OSRM (bu hizmetlere kimliğin değil, yalnızca aranan metin ya da seçilen noktalar gönderilir); telefon bildirimleri için tarayıcı üreticilerinin bildirim servisleri.",
       "Yetkili kamu kurum ve kuruluşları: kanunen zorunlu olduğu hâllerde ve talep edilen ölçüde.",
-      "Eventra bilet satmaz; etkinlik bilgileri biletimGO'dan alınır, ancak biletimGO'ya kişisel verin aktarılmaz. Bilet bağlantısına tıkladığında biletimGO'nun kendi koşulları geçerli olur.",
+      "Eventra bilet satmaz; etkinlik bilgileri biletimGO'dan, aktivite bilgileri bilet.com'dan alınır. Bu şirketlere kişisel verin aktarılmaz. Bilet bağlantılarına tıkladığında ilgili şirketin kendi koşulları geçerli olur.",
     ],
   },
   {

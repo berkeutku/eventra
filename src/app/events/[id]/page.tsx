@@ -282,6 +282,27 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
             <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-6xl">
               {event.title}
             </h1>
+            {interest.going > 0 || rides.length > 0 ? (
+              <p className="mt-5 flex flex-wrap items-center gap-2 text-sm font-bold">
+                {interest.going > 0 && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-ink shadow-sm">
+                    <Icon name="users" className="h-4 w-4 text-violet" />
+                    {interest.going} kişi gidiyor
+                  </span>
+                )}
+                {rides.length > 0 && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-ink shadow-sm">
+                    <Icon name="car" className="h-4 w-4 text-mint-ink" />
+                    {rides.length} açık yolculuk
+                  </span>
+                )}
+                {interest.seeking > 0 && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-coral-ink shadow-sm">
+                    {interest.seeking} kişi yolculuk arıyor
+                  </span>
+                )}
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
@@ -547,7 +568,14 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
                 />
               </div>
             )}
-            <RideList rides={rides} eventId={event.id} gate={gate} isReal={isReal} />
+            <RideList
+              rides={rides}
+              eventId={event.id}
+              gate={gate}
+              isReal={isReal}
+              following={favorite}
+              going={interest.going}
+            />
             <RideRequestsSection eventId={event.id} user={user} gate={gate} blocked={Boolean(blocked)} />
           </div>
         </div>

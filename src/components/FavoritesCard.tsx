@@ -15,7 +15,7 @@ export default function FavoritesCard({ events }: { events: FavoriteEvent[] }) {
         <div className="mt-6 rounded-2xl bg-white p-6 text-center ring-1 ring-black/5">
           <p className="font-bold text-ink">Henüz favori etkinliğin yok</p>
           <p className="mt-1 text-sm text-muted">
-            Bir etkinliğin sayfasında &quot;Favorilere ekle&quot; düğmesine bas.
+            Bir etkinliğin sayfasında &quot;Ben de gidiyorum&quot; düğmesine bas; o etkinliğe yolculuk açılınca sana haber verelim.
           </p>
           <Link
             href="/events"

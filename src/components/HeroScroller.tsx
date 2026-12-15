@@ -547,6 +547,9 @@ export default function HeroScroller() {
   const [stage, setStage] = useState<Stage>(0);
   const [tap, setTap] = useState<Tap>(0);
   const [fill, setFill] = useState(1);
+  // Telefonda (lg altı) bölüm kaydırmaya bağlı değildir: tek ekranlık, telefon görseli kendi
+  // kendine oynar. Böylece sayfa 3 ekran boyu "takılmaz" ve kaydırma sırasında iş yapılmaz.
+  const [compact, setCompact] = useState(false);
 
   const cover1 = pickEventImage("concert", "gece-yolculugu-konseri")?.src;
   const cover2 = pickEventImage("standup", "stand-up-gecesi")?.src;
@@ -560,7 +563,11 @@ export default function HeroScroller() {
     }
 
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const compactQuery = window.matchMedia("(max-width: 1023px)");
     let frame = 0;
+    let autoplay = 0;
+    let step = 0;
+    let visible = true;
 
     function measure() {
       const r = slot!.getBoundingClientRect();
@@ -568,16 +575,7 @@ export default function HeroScroller() {
       section!.style.setProperty("--ps", ps.toFixed(4));
     }
 
-    function update() {
-      frame = 0;
-      let p = 0;
-
-      if (!reducedQuery.matches) {
-        const rect = section!.getBoundingClientRect();
-        const total = rect.height - window.innerHeight;
-        p = total > 0 ? clamp(-rect.top / total) : 0;
-      }
-
+    function apply(p: number) {
       section!.style.setProperty("--p", p.toFixed(4));
       section!.style.setProperty("--ls", clamp(p / 0.1).toFixed(3));
 
@@ -594,6 +592,54 @@ export default function HeroScroller() {
       setFill(p < 0.5 ? 1 : p < 0.57 ? 2 : p < 0.64 ? 3 : 4);
     }
 
+    function update() {
+      frame = 0;
+
+      if (compactQuery.matches) {
+        return;
+      }
+
+      let p = 0;
+
+      if (!reducedQuery.matches) {
+        const rect = section!.getBoundingClientRect();
+        const total = rect.height - window.innerHeight;
+        p = total > 0 ? clamp(-rect.top / total) : 0;
+      }
+
+      apply(p);
+    }
+
+    // Telefonda telefon görseli adım adım kendi oynar (yalnızca ekrandayken).
+    const STEPS = [0, 0.1, 0.18, 0.3, 0.4, 0.43, 0.52, 0.58, 0.62, 0.68, 0.74, 0.76, 0.9, 0.9];
+
+    function tick() {
+      if (!visible || !compactQuery.matches || reducedQuery.matches) {
+        return;
+      }
+
+      apply(STEPS[step % STEPS.length]);
+      step += 1;
+    }
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    visibility.observe(section);
+
+    function onMediaChange() {
+      setCompact(compactQuery.matches);
+      window.clearInterval(autoplay);
+
+      if (compactQuery.matches) {
+        step = 0;
+        apply(0);
+        autoplay = window.setInterval(tick, 1300);
+      } else {
+        schedule();
+      }
+    }
+
     function schedule() {
       if (!frame) {
         frame = requestAnimationFrame(update);
@@ -601,7 +647,8 @@ export default function HeroScroller() {
     }
 
     measure();
-    update();
+    onMediaChange();
+    compactQuery.addEventListener("change", onMediaChange);
 
     const observer = new ResizeObserver(() => {
       measure();
@@ -614,6 +661,9 @@ export default function HeroScroller() {
 
     return () => {
       observer.disconnect();
+      visibility.disconnect();
+      window.clearInterval(autoplay);
+      compactQuery.removeEventListener("change", onMediaChange);
 
       if (frame) {
         cancelAnimationFrame(frame);
@@ -624,6 +674,8 @@ export default function HeroScroller() {
     };
   }, []);
 
+  const textStage: Stage = compact ? 0 : stage;
+
   const primary =
     "inline-flex items-center gap-2 rounded-full bg-violet px-7 py-3.5 text-base font-bold text-white shadow-soft transition-colors hover:bg-sky";
   const secondary =
@@ -633,9 +685,9 @@ export default function HeroScroller() {
     <section
       ref={sectionRef}
       aria-label="Eventra tanıtımı"
-      className="relative h-[300vh] overflow-clip rounded-b-[2rem] bg-surface motion-reduce:h-auto sm:rounded-b-[3rem] lg:h-[360vh]"
+      className="relative h-[300vh] overflow-clip rounded-b-[2rem] bg-surface motion-reduce:h-auto max-lg:h-auto sm:rounded-b-[3rem] lg:h-[360vh]"
     >
-      <div className="sticky top-0 h-svh overflow-hidden motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-svh">
+      <div className="sticky top-0 h-svh overflow-hidden motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-svh max-lg:static max-lg:h-auto">
         <div aria-hidden="true" className="absolute inset-0 bg-surface" />
         <div
           aria-hidden="true"
@@ -679,10 +731,10 @@ export default function HeroScroller() {
           katılınır, koltuklar dolar ve yolculuk eve varışla tamamlanır.
         </p>
 
-        <div className="relative mx-auto grid h-full max-w-6xl grid-rows-[auto_minmax(0,1fr)] gap-3 px-5 pb-8 pt-20 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-1 lg:items-center lg:gap-10 lg:pb-10 lg:pt-20 motion-reduce:h-auto">
+        <div className="relative mx-auto grid h-full max-w-6xl grid-rows-[auto_minmax(0,1fr)] gap-3 px-5 pb-8 pt-20 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-1 lg:items-center lg:gap-10 lg:pb-10 lg:pt-20 motion-reduce:h-auto max-lg:h-auto max-lg:pb-20">
           <div className="relative z-20">
             <div className="grid">
-              <div className={layer(stage === 0)} inert={stage !== 0}>
+              <div className={layer(textStage === 0)} inert={textStage !== 0}>
                 <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-violet ring-1 ring-black/5">
                   <span
                     aria-hidden="true"
@@ -723,7 +775,7 @@ export default function HeroScroller() {
               </div>
 
               {beats.map((item, index) => {
-                const active = stage === index + 1;
+                const active = textStage === index + 1;
 
                 return (
                   <div
@@ -780,7 +832,7 @@ export default function HeroScroller() {
 
           <div
             ref={slotRef}
-            className="relative z-10 flex min-h-0 items-center justify-center motion-reduce:min-h-[34rem]"
+            className="relative z-10 flex min-h-0 items-center justify-center motion-reduce:min-h-[34rem] max-lg:h-[30rem]"
           >
             <div
               aria-hidden="true"
@@ -798,6 +850,7 @@ export default function HeroScroller() {
                   transform:
                     "translateY(calc(var(--p, 0) * -20px)) rotateY(calc(-9deg + var(--p, 0) * 12deg)) rotateX(3deg)",
                   transformStyle: "preserve-3d",
+                  transition: compact ? "transform 0.9s ease" : undefined,
                 }}
               >
                 <div

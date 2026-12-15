@@ -38,6 +38,11 @@ function driverRatingCountSql() {
   return sql<number>`(select count(*)::int from ${rideRatings} where ${rideRatings.rateeId} = ${rides.driverId})`;
 }
 
+// Sürücünün Eventra'da açtığı toplam yolculuk sayısı (bu yolculuk dahil).
+function driverTripCountSql() {
+  return sql<number>`(select count(*)::int from rides as r2 where r2.driver_id = ${rides.driverId})`;
+}
+
 function toRideItem(
   ride: RideRow,
   driverName: string,
@@ -47,6 +52,7 @@ function toRideItem(
   rating?: { value: number | null; count: number },
   driverGender?: string | null,
   driverAvatarV?: number | null,
+  driverTripCount?: number,
 ): RideItem {
   return {
     id: ride.id,
@@ -71,6 +77,7 @@ function toRideItem(
     driverGender: parseGender(driverGender ?? null),
     driverId: ride.driverId,
     driverAvatarV: driverAvatarV ? Math.round(driverAvatarV) : null,
+    driverTripCount: driverTripCount ?? undefined,
   };
 }
 
@@ -88,6 +95,7 @@ export async function getRidesForEvent(
       driverAvatarV: driverAvatarSql(),
       driverRating: driverRatingSql(),
       driverRatingCount: driverRatingCountSql(),
+      driverTripCount: driverTripCountSql(),
     })
     .from(rides)
     .innerJoin(users, eq(rides.driverId, users.id))
@@ -128,6 +136,7 @@ export async function getRidesForEvent(
       { value: row.driverRating, count: row.driverRatingCount },
       row.driverGender,
       row.driverAvatarV,
+      row.driverTripCount,
     ),
   );
 }
@@ -214,6 +223,7 @@ export async function getRideDetail(
       driverAvatarV: driverAvatarSql(),
       driverRating: driverRatingSql(),
       driverRatingCount: driverRatingCountSql(),
+      driverTripCount: driverTripCountSql(),
     })
     .from(rides)
     .innerJoin(users, eq(rides.driverId, users.id))
@@ -251,6 +261,7 @@ export async function getRideDetail(
       { value: row.driverRating, count: row.driverRatingCount },
       row.driverGender,
       row.driverAvatarV,
+      row.driverTripCount,
     ),
     passengers:
       isOwn || joined
