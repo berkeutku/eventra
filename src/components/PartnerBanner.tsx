@@ -25,7 +25,7 @@ export default function PartnerBanner({ eventCount }: { eventCount: number }) {
       <div className="mx-auto flex max-w-5xl flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_60px_-30px_rgba(15,16,32,0.35)] ring-1 ring-black/5 md:flex-row">
         {/* Ana bölüm */}
         <div className="relative flex-1 p-7 sm:p-10">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-3">
               <PartnerLogo partner="biletimgo" className="h-7 w-auto sm:h-8" />
               <span aria-hidden="true" className="text-lg font-bold text-muted/50">
@@ -37,9 +37,6 @@ export default function PartnerBanner({ eventCount }: { eventCount: number }) {
                 <span className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">eventra</span>
               </span>
             </div>
-            <span className="rounded-full border border-line px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-muted">
-              Resmî iş ortaklığı
-            </span>
           </div>
 
           <h2 className="mt-8 text-[2rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl">
