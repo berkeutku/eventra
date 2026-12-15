@@ -125,6 +125,13 @@ export default async function EventsPage({ searchParams }: Props) {
         <p className="mt-4 max-w-xl text-lg text-muted">
           Katılacağın etkinliği seç, aynı yöne gidenlerle yolculuk planla.
         </p>
+        <Link
+          href="/aktiviteler"
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-violet hover:underline"
+        >
+          Gezilecek yer mi arıyorsun? bilet.com aktivitelerine bak
+          <Icon name="arrow" className="h-4 w-4" />
+        </Link>
 
         {explicitCity && <RememberCity value={explicitCity} />}
 

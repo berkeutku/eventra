@@ -190,6 +190,13 @@
       "when": 1796722292841,
       "tag": "0026_ride_reminder",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797336707325,
+      "tag": "0027_biletcom_aktiviteler",
+      "breakpoints": true
     }
   ]
 }

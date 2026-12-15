@@ -600,3 +600,33 @@ export const appSettings = pgTable("app_settings", {
     .notNull()
     .defaultNow(),
 });
+
+// bilet.com aktiviteleri (tema park, müze, atölye, tur...). Tarihleri yoktur; bu yüzden
+// etkinliklerden (events) ayrı tutulur ve yolculuklara bağlanmaz. Yalnızca listelenir;
+// bilet satışı bilet.com üzerinden yapılır. Organizatör iletişim bilgileri SAKLANMAZ.
+export const activities = pgTable(
+  "activities",
+  {
+    id: text("id").primaryKey(),
+    source: text("source").notNull().default("biletcom"),
+    externalId: text("external_id").notNull(),
+    title: text("title").notNull(),
+    slug: text("slug"),
+    description: text("description").notNull().default(""),
+    city: text("city").notNull(),
+    cityKey: text("city_key").notNull(),
+    venue: text("venue"),
+    categories: text("categories").notNull().default(""),
+    imageUrl: text("image_url"),
+    ticketUrl: text("ticket_url").notNull(),
+    minPrice: integer("min_price"),
+    isActive: boolean("is_active").notNull().default(true),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    unique("activities_source_external_unique").on(table.source, table.externalId),
+    index("activities_active_city_idx").on(table.isActive, table.cityKey),
+    check("activities_source_check", sql`${table.source} in ('biletcom')`),
+  ],
+);

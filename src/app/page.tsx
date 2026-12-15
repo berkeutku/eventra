@@ -5,6 +5,7 @@ import EventCard from "@/components/EventCard";
 import HeroScroller from "@/components/HeroScroller";
 import HowItWorks from "@/components/HowItWorks";
 import PartnerBanner from "@/components/PartnerBanner";
+import ActivitiesBanner from "@/components/ActivitiesBanner";
 import Icon, { type IconName } from "@/components/Icons";
 import type { EventItem } from "@/data/events";
 import { getCurrentUser } from "@/lib/auth";
@@ -299,6 +300,8 @@ export default async function HomePage() {
       {showReal && realEventCount > 0 ? (
         <PartnerBanner eventCount={realEventCount} />
       ) : null}
+
+      <ActivitiesBanner />
 
       <section aria-label="Etkinlik ara" className="px-6 pt-10 sm:pt-14">
         <form

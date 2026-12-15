@@ -12,6 +12,7 @@ import { roleLabels } from "@/lib/roles";
 
 const links = [
   { label: "Etkinlikler", href: "/events" },
+  { label: "Aktiviteler", href: "/aktiviteler" },
   { label: "Nasıl Çalışır", href: "/#nasil-calisir" },
 ];
 
@@ -38,7 +39,7 @@ export default function Header() {
           >
             {links.map((link) => {
               const active =
-                link.href === "/events" && pathname.startsWith("/events");
+                !link.href.includes("#") && pathname.startsWith(link.href);
 
               return (
                 <Link
