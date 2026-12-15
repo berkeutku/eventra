@@ -64,3 +64,29 @@ export async function countActivities(): Promise<number> {
   const [row] = await db.select({ total: count() }).from(activities).where(eq(activities.isActive, true));
   return row?.total ?? 0;
 }
+
+// Ana sayfa afişi için: toplam, şehirler ve mümkünse farklı şehirlerden 3 görselli aktivite.
+export async function getActivityShowcase(): Promise<{
+  total: number;
+  cities: ActivityCity[];
+  picks: ActivityItem[];
+}> {
+  const [items, cities] = await Promise.all([listActivities(), listActivityCities()]);
+  const withImage = items.filter((item) => item.imageUrl);
+  const picks: ActivityItem[] = [];
+  const usedCities = new Set<string>();
+
+  for (const item of withImage) {
+    if (picks.length >= 3) break;
+    if (!usedCities.has(item.city)) {
+      picks.push(item);
+      usedCities.add(item.city);
+    }
+  }
+  for (const item of withImage) {
+    if (picks.length >= 3) break;
+    if (!picks.includes(item)) picks.push(item);
+  }
+
+  return { total: cities.reduce((sum, city) => sum + city.total, 0), cities, picks };
+}

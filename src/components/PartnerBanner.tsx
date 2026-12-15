@@ -1,77 +1,109 @@
-import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/Icons";
+import { PartnerLogo } from "@/components/PartnerLogo";
 
-// Ana sayfadaki biletimGO iş ortaklığı afişi. Yalnızca gerçek etkinlikler açıkken gösterilir.
-// biletimGO logosu public/partners klasöründen gelir (biletimgo.com'daki turuncu logo).
+// Ana sayfadaki biletimGO iş ortaklığı afişi: bir bilet gibi tasarlandı.
+// Solda ana bölüm, kesik çizginin sağında koparılabilir "koçan" (biletimGO turuncusu).
+// Yalnızca gerçek etkinlikler açıkken gösterilir.
+
+const ORANGE = "#FF560F";
+
+function StubField({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-white/70">{label}</dt>
+      <dd className="mt-0.5 text-[15px] font-extrabold leading-tight text-white">{value}</dd>
+    </div>
+  );
+}
 
 export default function PartnerBanner({ eventCount }: { eventCount: number }) {
   const rounded = eventCount >= 100 ? `${Math.floor(eventCount / 100) * 100}+` : String(eventCount);
 
   return (
-    <section aria-label="biletimGO iş ortaklığı" className="px-6 pt-10 sm:pt-14">
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-linear-to-br from-violet via-[#3F8CFF] to-[#2BD3F0] p-1 shadow-xl shadow-violet/20">
-        <div className="relative grid gap-10 overflow-hidden rounded-[1.75rem] bg-linear-to-br from-night via-[#17103F] to-[#2B1773] p-7 text-white sm:p-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
-          <span aria-hidden="true" className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-violet/40 blur-3xl" />
-          <span aria-hidden="true" className="absolute -bottom-28 left-6 h-64 w-64 rounded-full bg-[#2BB5F5]/25 blur-3xl" />
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]"
-          />
-
-          <div className="relative">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-white/90 ring-1 ring-white/20">
-              <Icon name="star" className="h-3.5 w-3.5" />
-              Resmî iş ortaklığı
-            </p>
-            <h2 className="mt-5 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
-              <span className="block lg:whitespace-nowrap">
-                Biletin <span className="text-[#FF560F]">biletimGO</span>&apos;dan,
+    <section aria-label="biletimGO iş ortaklığı" className="px-4 pt-10 sm:px-6 sm:pt-14">
+      <div className="mx-auto flex max-w-5xl flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_60px_-30px_rgba(15,16,32,0.35)] ring-1 ring-black/5 md:flex-row">
+        {/* Ana bölüm */}
+        <div className="relative flex-1 p-7 sm:p-10">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <PartnerLogo partner="biletimgo" className="h-7 w-auto sm:h-8" />
+              <span aria-hidden="true" className="text-lg font-bold text-muted/50">
+                ×
               </span>
-              <span className="block lg:whitespace-nowrap">
-                dönüşün <span className="bg-linear-to-r from-[#9B4DFF] via-[#3F8CFF] to-[#BDEBFF] bg-clip-text text-transparent">Eventra</span>&apos;dan.
+              <span className="flex items-center gap-1.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo-mark.png" alt="" width={366} height={272} className="h-7 w-auto sm:h-8" />
+                <span className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">eventra</span>
               </span>
-            </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/85">
-              Konser, tiyatro, stand-up ve festivaller artık Eventra&apos;da. Biletini
-              biletimGO&apos;dan al, eve dönüşünü aynı etkinlikten çıkanlarla birlikte planla.
-            </p>
-            <Link
-              href="/events?kaynak=real"
-              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-extrabold text-violet shadow-lg shadow-black/20 transition-transform hover:-translate-y-0.5"
-            >
-              {rounded} gerçek etkinliği keşfet
-              <Icon name="arrow" className="h-4 w-4" />
-            </Link>
-          </div>
-
-          {/* Logolu bilet kartı */}
-          <div className="relative mx-auto w-full max-w-sm lg:rotate-2">
-            <div className="relative rounded-3xl bg-white px-10 py-9 text-ink shadow-2xl shadow-black/30">
-              <div className="flex items-center justify-center gap-3 sm:gap-5">
-                <Image
-                  src="/logo-mark.png"
-                  alt="Eventra"
-                  width={366}
-                  height={272}
-                  className="h-12 w-auto sm:h-20"
-                />
-                <span aria-hidden="true" className="text-2xl font-extrabold text-muted/60">
-                  ×
-                </span>
-                <Image
-                  src="/partners/biletimgo-logo.png"
-                  alt="biletimGO"
-                  width={320}
-                  height={70}
-                  className="h-9 w-auto max-w-[7rem] object-contain sm:h-12 sm:max-w-[9rem]"
-                />
-              </div>
-
-              <span aria-hidden="true" className="absolute -left-3.5 top-1/2 h-7 w-7 -translate-y-1/2 rounded-full bg-[#14102F]" />
-              <span aria-hidden="true" className="absolute -right-3.5 top-1/2 h-7 w-7 -translate-y-1/2 rounded-full bg-[#1E1452]" />
             </div>
+            <span className="rounded-full border border-line px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-muted">
+              Resmî iş ortaklığı
+            </span>
           </div>
+
+          <h2 className="mt-8 text-[2rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl">
+            Biletin <span style={{ color: ORANGE }}>biletimGO</span>&apos;dan,
+            <br />
+            dönüşün <span className="text-violet">Eventra</span>&apos;dan.
+          </h2>
+
+          {/* Yolculuk çizgisi: etkinlikten eve */}
+          <div className="mt-8 flex items-center gap-3" aria-hidden="true">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1EA] px-3 py-1.5 text-xs font-extrabold" style={{ color: ORANGE }}>
+              <Icon name="ticket" className="h-4 w-4" />
+              Etkinlik
+            </span>
+            <span className="relative h-px flex-1 border-t-2 border-dashed border-line">
+              <span className="absolute left-1/2 top-1/2 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-violet text-white shadow-md shadow-violet/30">
+                <Icon name="car" className="h-4 w-4" />
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lilac px-3 py-1.5 text-xs font-extrabold text-violet">
+              <Icon name="home" className="h-4 w-4" />
+              Ev
+            </span>
+          </div>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">
+            Konser, tiyatro, stand-up ve festival biletini biletimGO&apos;dan al; eve dönüşü aynı
+            etkinlikten çıkanlarla birlikte planla.
+          </p>
+
+          <Link
+            href="/events?kaynak=real"
+            className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-extrabold text-white transition-transform hover:-translate-y-0.5"
+          >
+            {rounded} gerçek etkinliği keşfet
+            <Icon name="arrow" className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {/* Koçan */}
+        <div
+          className="relative border-t-2 border-dashed border-white/40 p-7 text-white sm:p-8 md:w-72 md:border-l-2 md:border-t-0"
+          style={{ backgroundColor: ORANGE }}
+        >
+          <span aria-hidden="true" className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-surface md:-left-3 md:-top-3" />
+          <span aria-hidden="true" className="absolute -right-3 -top-3 h-6 w-6 rounded-full bg-surface md:-bottom-3 md:-left-3 md:right-auto md:top-auto" />
+
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-white/80">Biniş kartı</p>
+          <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-1">
+            <StubField label="Gidiş" value="Bilet: biletimGO" />
+            <StubField label="Dönüş" value="Yol: Eventra" />
+            <StubField label="Etkinlik" value={`${rounded} etkinlik`} />
+            <StubField label="Masraf" value="Paylaşılır" />
+          </dl>
+          <div
+            aria-hidden="true"
+            className="mt-7 h-12 w-full opacity-90"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 5px, transparent 5px 8px, #fff 8px 11px, transparent 11px 13px)",
+            }}
+          />
+          <p aria-hidden="true" className="mt-2 font-mono text-[10px] tracking-[0.3em] text-white/80">
+            BGO · EVT · TR
+          </p>
         </div>
       </div>
     </section>
