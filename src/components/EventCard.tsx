@@ -11,6 +11,7 @@ import {
   venueLine,
 } from "@/lib/event-display";
 import { formatEventTime } from "@/lib/format";
+import { PartnerBadge } from "@/components/PartnerLogo";
 
 const TIME_ZONE = "Europe/Istanbul";
 
@@ -65,9 +66,13 @@ export default function EventCard({
           </span>
           {meta.label}
         </span>
-        <span className="absolute right-4 top-4 -rotate-2 rounded-lg bg-sun px-2.5 py-1 text-xs font-bold text-[#412402] shadow-sm">
-          {sourceLabel(event.source)}
-        </span>
+        {isReal ? (
+          <PartnerBadge partner="biletimgo" className="absolute right-4 top-4" />
+        ) : (
+          <span className="absolute right-4 top-4 -rotate-2 rounded-lg bg-sun px-2.5 py-1 text-xs font-bold text-[#412402] shadow-sm">
+            {sourceLabel(event.source)}
+          </span>
+        )}
         {price.soldOut ? (
           <span className="absolute bottom-3 left-4 rounded-full bg-night/85 px-3 py-1 text-xs font-bold text-white backdrop-blur">
             Satışta bilet yok

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/Icons";
+import { PartnerLogo } from "@/components/PartnerLogo";
 import { countActivities } from "@/lib/activities";
 
 // Ana sayfada bilet.com aktivitelerine kısa bir bağlantı. Aktivite yoksa ya da okunamazsa hiç görünmez.
@@ -23,8 +24,9 @@ export default async function ActivitiesBanner() {
           <Icon name="map" className="h-6 w-6" />
         </span>
         <span className="flex-1">
-          <span className="block font-extrabold text-ink">
-            {total} gezilecek yer ve aktivite: <span className="text-violet">bilet.com</span>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-extrabold text-ink">
+            {total} gezilecek yer ve aktivite
+            <PartnerLogo partner="biletcom" className="h-5 w-auto" />
           </span>
           <span className="block text-sm text-muted">
             Tema parkları, akvaryumlar, müzeler, turlar ve atölyeler.

@@ -1,4 +1,5 @@
 import Icon from "@/components/Icons";
+import { PartnerBadge } from "@/components/PartnerLogo";
 import type { ActivityItem } from "@/lib/activities";
 
 // bilet.com aktivite kartı. Bilet satışı bilet.com'da yapılır; bağlantı yeni sekmede açılır.
@@ -24,6 +25,7 @@ export default function ActivityCard({ activity }: { activity: ActivityItem }) {
           <Icon name="pin" className="h-3.5 w-3.5 text-violet" />
           {activity.city}
         </span>
+        <PartnerBadge partner="biletcom" className="absolute right-3 top-3" />
       </div>
 
       <div className="flex flex-1 flex-col p-5">

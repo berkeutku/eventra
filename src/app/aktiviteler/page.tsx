@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ActivityCard from "@/components/ActivityCard";
 import Icon from "@/components/Icons";
+import { PartnerLogo } from "@/components/PartnerLogo";
 import { listActivities, listActivityCities, type ActivityCity, type ActivityItem } from "@/lib/activities";
 
 export const metadata: Metadata = {
@@ -38,9 +39,10 @@ export default async function ActivitiesPage({ searchParams }: { searchParams: S
   return (
     <main className="px-6 py-10 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <p className="inline-flex items-center gap-2 rounded-full bg-lilac px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-violet">
-          <Icon name="map" className="h-3.5 w-3.5" />
-          bilet.com aktiviteleri
+        <p className="inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-muted shadow-sm ring-1 ring-black/5">
+          <PartnerLogo partner="biletcom" className="h-5 w-auto" />
+          <span aria-hidden="true" className="h-4 w-px bg-line" />
+          aktiviteleri
         </p>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-6xl">
           Gezilecek yerler ve aktiviteler

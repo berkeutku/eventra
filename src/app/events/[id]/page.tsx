@@ -17,6 +17,7 @@ import { categoryMeta } from "@/data/events";
 import { getCurrentUser } from "@/lib/auth";
 import { safeBiletimgoUrl } from "@/lib/biletimgo/normalize";
 import { formatPrice, sourceLabel, venueLine } from "@/lib/event-display";
+import { PartnerBadge, PartnerLogo } from "@/components/PartnerLogo";
 import { rideBlockMessages, rideCreationBlockReason } from "@/lib/event-rules";
 import { getEventInterest } from "@/lib/event-interest";
 import { getEventById, listOtherDates } from "@/lib/events";
@@ -270,9 +271,13 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
                 </span>
                 {meta.label}
               </span>
-              <span className="-rotate-2 rounded-lg bg-sun px-3 py-1.5 text-xs font-bold text-[#412402]">
-                {provider}
-              </span>
+              {isReal ? (
+                <PartnerBadge partner="biletimgo" size="md" />
+              ) : (
+                <span className="-rotate-2 rounded-lg bg-sun px-3 py-1.5 text-xs font-bold text-[#412402]">
+                  {provider}
+                </span>
+              )}
             </div>
             <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-6xl">
               {event.title}
@@ -414,7 +419,10 @@ export default async function EventDetailPage({ params, searchParams }: Props) {
 
           {isReal && (
             <div className={card}>
-              <h2 className="text-2xl font-extrabold tracking-tight">Bilet</h2>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-2xl font-extrabold tracking-tight">Bilet</h2>
+                <PartnerLogo partner="biletimgo" className="h-6 w-auto" />
+              </div>
               {price.text && (
                 <p className="mt-3 text-ink">
                   Fiyat: <strong>{price.text}</strong>{" "}

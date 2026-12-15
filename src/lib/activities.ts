@@ -1,4 +1,4 @@
-import { and, asc, count, eq } from "drizzle-orm";
+import { and, asc, count, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { activities } from "@/db/schema";
 
@@ -25,7 +25,11 @@ export async function listActivities(cityKey?: string): Promise<ActivityItem[]> 
         ? and(eq(activities.isActive, true), eq(activities.cityKey, cityKey))
         : eq(activities.isActive, true),
     )
-    .orderBy(asc(activities.title));
+    // Büyük mekânlar (tema park, akvaryum, müze...) önce; atölyeler ve çocuk atölyeleri sonra gelir.
+    .orderBy(
+      sql`case when ${activities.categories} ilike '%atölye%' or ${activities.categories} ilike '%workshop%' or ${activities.title} ilike '%atölye%' then 1 else 0 end`,
+      asc(activities.title),
+    );
 
   return rows.map((row) => ({
     id: row.id,

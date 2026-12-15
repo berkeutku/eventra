@@ -4,6 +4,7 @@ import CategoryChips from "@/components/CategoryChips";
 import EventCard from "@/components/EventCard";
 import EventFilters from "@/components/EventFilters";
 import Icon from "@/components/Icons";
+import { PartnerLogo } from "@/components/PartnerLogo";
 import RememberCity from "@/components/RememberCity";
 import { categoryMeta, type EventCategory } from "@/data/events";
 import { getShowRealEvents } from "@/lib/app-settings";
@@ -129,7 +130,9 @@ export default async function EventsPage({ searchParams }: Props) {
           href="/aktiviteler"
           className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-violet hover:underline"
         >
-          Gezilecek yer mi arıyorsun? bilet.com aktivitelerine bak
+          Gezilecek yer mi arıyorsun?
+          <PartnerLogo partner="biletcom" className="h-4 w-auto" />
+          aktivitelerine bak
           <Icon name="arrow" className="h-4 w-4" />
         </Link>
 
@@ -176,11 +179,17 @@ export default async function EventsPage({ searchParams }: Props) {
           />
         </div>
 
-        <p className="mt-4 text-sm text-muted">
+        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
           <strong className="text-ink">{result.total} etkinlik</strong> ·{" "}
-          {realEnabled
-            ? "Etkinlik bilgileri iş ortağımız biletimGO'dan alınır ve değişebilir."
-            : "Bu sayfadaki etkinlikler demo amaçlı kurgusal verilerdir."}
+          {realEnabled ? (
+            <>
+              Etkinlik bilgileri iş ortağımız
+              <PartnerLogo partner="biletimgo" className="h-4 w-auto" />
+              tarafından sağlanır ve değişebilir.
+            </>
+          ) : (
+            "Bu sayfadaki etkinlikler demo amaçlı kurgusal verilerdir."
+          )}
         </p>
 
         {result.items.length === 0 ? (
